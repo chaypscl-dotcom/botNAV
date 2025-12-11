@@ -74,7 +74,7 @@
         app:layout_constraintTop_toTopOf="@+id/view19" />
 
     <EditText
-        android:id="@+id/editTextText2"
+        android:id="@+id/fullname"
         android:layout_width="0dp"
         android:layout_height="45dp"
         android:layout_marginTop="8dp"
@@ -93,18 +93,18 @@
         android:layout_marginTop="16dp"
         android:text="Email*"
         android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/editTextText2"
-        app:layout_constraintTop_toBottomOf="@+id/editTextText2" />
+        app:layout_constraintStart_toStartOf="@+id/fullname"
+        app:layout_constraintTop_toBottomOf="@+id/fullname" />
 
     <EditText
-        android:id="@+id/editTextTextEmailAddress2"
+        android:id="@+id/email"
         android:layout_width="0dp"
         android:layout_height="45dp"
         android:layout_marginTop="8dp"
         android:ems="10"
         android:hint="Enter your Email"
         android:inputType="textEmailAddress"
-        app:layout_constraintEnd_toEndOf="@+id/editTextText2"
+        app:layout_constraintEnd_toEndOf="@+id/fullname"
         app:layout_constraintStart_toStartOf="@+id/textView50"
         app:layout_constraintTop_toBottomOf="@+id/textView50" />
 
@@ -115,18 +115,18 @@
         android:layout_marginTop="16dp"
         android:text="Password*"
         android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/editTextTextEmailAddress2"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextEmailAddress2" />
+        app:layout_constraintStart_toStartOf="@+id/email"
+        app:layout_constraintTop_toBottomOf="@+id/email" />
 
     <EditText
-        android:id="@+id/editTextTextPassword2"
+        android:id="@+id/password"
         android:layout_width="0dp"
         android:layout_height="45dp"
         android:layout_marginTop="8dp"
         android:ems="10"
         android:hint="Enter your password"
         android:inputType="textPassword"
-        app:layout_constraintEnd_toEndOf="@+id/editTextTextEmailAddress2"
+        app:layout_constraintEnd_toEndOf="@+id/email"
         app:layout_constraintStart_toStartOf="@+id/textView51"
         app:layout_constraintTop_toBottomOf="@+id/textView51" />
 
@@ -137,30 +137,30 @@
         android:layout_marginTop="16dp"
         android:text="Confirm Password*"
         android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/editTextTextPassword2"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPassword2" />
+        app:layout_constraintStart_toStartOf="@+id/password"
+        app:layout_constraintTop_toBottomOf="@+id/password" />
 
     <EditText
-        android:id="@+id/editTextTextPassword3"
+        android:id="@+id/confirm_password"
         android:layout_width="0dp"
         android:layout_height="45dp"
         android:layout_marginTop="8dp"
         android:ems="10"
         android:hint="Confirm your password"
         android:inputType="textPassword"
-        app:layout_constraintEnd_toEndOf="@+id/editTextTextPassword2"
+        app:layout_constraintEnd_toEndOf="@+id/password"
         app:layout_constraintStart_toStartOf="@+id/textView52"
         app:layout_constraintTop_toBottomOf="@+id/textView52" />
 
     <Button
-        android:id="@+id/button14"
+        android:id="@+id/create_account"
         android:layout_width="0dp"
         android:layout_height="47dp"
         android:layout_marginStart="8dp"
         android:backgroundTint="#44B14C"
         android:text="Create Account"
         app:layout_constraintBottom_toBottomOf="@+id/button15"
-        app:layout_constraintEnd_toEndOf="@+id/editTextTextPassword3"
+        app:layout_constraintEnd_toEndOf="@+id/confirm_password"
         app:layout_constraintStart_toEndOf="@+id/button15"
         app:layout_constraintTop_toTopOf="@+id/button15"
         app:layout_constraintVertical_bias="0.0" />
@@ -174,7 +174,7 @@
         android:backgroundTint="#E6E6E6"
         android:text="Cancel"
         app:layout_constraintBottom_toBottomOf="@+id/view19"
-        app:layout_constraintEnd_toStartOf="@+id/button14"
-        app:layout_constraintStart_toStartOf="@+id/editTextTextPassword3" />
+        app:layout_constraintEnd_toStartOf="@+id/create_account"
+        app:layout_constraintStart_toStartOf="@+id/confirm_password" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
