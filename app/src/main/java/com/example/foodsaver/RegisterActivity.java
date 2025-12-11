@@ -20,8 +20,9 @@ public class RegisterActivity extends AppCompatActivity {
     EditText etFull, etEmail, etPass, etConfirmPass;
     Button createAccountButton;
 
-    // CHANGE THIS TO YOUR IP
-    String URL = "http://YOUR_IP/foodsaver/register.php";
+    // TODO: Replace with your actual server IP. 10.0.2.2 is the localhost alias for Android Emulator.
+    // If testing on a real device, use your machine's local IP (e.g., 192.168.x.x).
+    String URL = "http://192.168.254.164/foodsaver/register.php";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
