@@ -3,21 +3,28 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
     <View
         android:id="@+id/view"
-        android:layout_width="413dp"
+        android:layout_width="0dp"
         android:layout_height="185dp"
         android:background="@drawable/shape_green"
-        />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imageView4"
         android:layout_width="99dp"
         android:layout_height="86dp"
-        app:srcCompat="@drawable/add_a_heading__15__removebg_preview"
-        tools:layout_editor_absoluteX="26dp"
-        tools:layout_editor_absoluteY="34dp" />
+        android:layout_marginStart="26dp"
+        android:layout_marginTop="34dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/add_a_heading__15__removebg_preview" />
 
     <TextView
         android:id="@+id/textView5"
@@ -26,31 +33,38 @@
         android:text="FOOD SAVER"
         android:textColor="@color/white"
         android:textSize="15pt"
-        tools:layout_editor_absoluteX="115dp"
-        tools:layout_editor_absoluteY="57dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/imageView4"
+        app:layout_constraintStart_toEndOf="@+id/imageView4"
+        app:layout_constraintTop_toTopOf="@+id/imageView4" />
 
     <TextView
         android:id="@+id/textView6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:text="Hello, what are we saving today?"
         android:textColor="@color/white"
-        tools:layout_editor_absoluteX="43dp"
-        tools:layout_editor_absoluteY="120dp" />
+        app:layout_constraintStart_toStartOf="@+id/imageView4"
+        app:layout_constraintTop_toBottomOf="@+id/imageView4" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nestedScrollView"
-        android:layout_width="345dp"
-        android:layout_height="267dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="26dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="26dp"
+        android:layout_marginBottom="8dp"
         android:fillViewport="true"
-        tools:layout_editor_absoluteX="26dp"
-        tools:layout_editor_absoluteY="200dp">
+        app:layout_constraintBottom_toTopOf="@+id/view4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view">
 
         <LinearLayout
-            android:layout_width="350dp"
-            android:layout_height="1dp"
-            android:orientation="vertical"
-            >
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/textView7"
@@ -58,79 +72,103 @@
                 android:layout_height="wrap_content"
                 android:text="Expiring Soon"
                 android:textSize="21dp"
-                android:textStyle="bold"
-                />
+                android:textStyle="bold" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
 
     <View
+        android:id="@+id/view6"
+        android:layout_width="112dp"
+        android:layout_height="99dp"
+        android:layout_marginEnd="16dp"
+        android:background="#DCDCDC"
+        app:layout_constraintBottom_toBottomOf="@+id/view5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/view5"
+        app:layout_constraintTop_toTopOf="@+id/view5"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <View
         android:id="@+id/view4"
         android:layout_width="112dp"
         android:layout_height="99dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="32dp"
         android:background="#DCDCDC"
-        tools:layout_editor_absoluteX="16dp"
-        tools:layout_editor_absoluteY="660dp" />
+        app:layout_constraintBottom_toTopOf="@+id/coordinatorLayout"
+        app:layout_constraintEnd_toStartOf="@+id/view5"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/textView10"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Total Items:"
-        tools:layout_editor_absoluteX="26dp"
-        tools:layout_editor_absoluteY="682dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/view4"
+        app:layout_constraintEnd_toEndOf="@+id/view4"
+        app:layout_constraintHorizontal_bias="0.526"
+        app:layout_constraintStart_toStartOf="@+id/view4"
+        app:layout_constraintTop_toTopOf="@+id/view4" />
 
     <View
-        android:id="@+id/textView5"
+        android:id="@+id/view5"
         android:layout_width="112dp"
         android:layout_height="99dp"
         android:background="#DCDCDC"
-        tools:layout_editor_absoluteX="149dp"
-        tools:layout_editor_absoluteY="660dp" />
-
-    <View
-        android:id="@+id/view6"
-        android:layout_width="112dp"
-        android:layout_height="99dp"
-        android:background="#DCDCDC"
-        tools:layout_editor_absoluteX="283dp"
-        tools:layout_editor_absoluteY="660dp" />
-
-    <TextView
-        android:id="@+id/textView11"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Expired Items:"
-        tools:layout_editor_absoluteX="157dp"
-        tools:layout_editor_absoluteY="682dp" />
-
+        app:layout_constraintBottom_toBottomOf="@+id/view4"
+        app:layout_constraintEnd_toStartOf="@+id/view6"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/view4"
+        app:layout_constraintTop_toTopOf="@+id/view4"
+        app:layout_constraintVertical_bias="0.0" />
 
     <TextView
         android:id="@+id/textView12"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Dairy:"
-        tools:layout_editor_absoluteX="310dp"
-        tools:layout_editor_absoluteY="682dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/view6"
+        app:layout_constraintEnd_toEndOf="@+id/view6"
+        app:layout_constraintHorizontal_bias="0.513"
+        app:layout_constraintStart_toStartOf="@+id/view6"
+        app:layout_constraintTop_toTopOf="@+id/view6" />
+
+    <TextView
+        android:id="@+id/textView11"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Expired Items:"
+        app:layout_constraintBottom_toBottomOf="@+id/view5"
+        app:layout_constraintEnd_toEndOf="@+id/view5"
+        app:layout_constraintHorizontal_bias="0.521"
+        app:layout_constraintStart_toStartOf="@+id/view5"
+        app:layout_constraintTop_toTopOf="@+id/view5" />
 
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/coordinatorLayout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <com.google.android.material.bottomappbar.BottomAppBar
             android:id="@+id/bottom_app_bar"
+            style="@style/BottomAppBar.Rounded"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
+            android:backgroundTint="#44B14C"
             app:fabCradleMargin="10dp"
             app:fabCradleRoundedCornerRadius="20dp"
-            app:fabCradleVerticalOffset="10dp"
-            android:backgroundTint="#FFFFFF"
-            style="@style/Widget.MaterialComponents.BottomAppBar.Colored">
+            app:fabCradleVerticalOffset="10dp">
 
             <com.google.android.material.bottomnavigation.BottomNavigationView
                 android:id="@+id/bottom_navigation"
@@ -138,9 +176,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:background="@android:color/transparent"
-                app:menu="@menu/menu"
-                app:itemIconTint="#4CAF50"
-                app:itemTextColor="#4CAF50" />
+                app:itemIconTint="@color/bottom_nav_item_color"
+                app:itemTextColor="@color/bottom_nav_item_color"
+                app:menu="@menu/menu" />
 
         </com.google.android.material.bottomappbar.BottomAppBar>
 
@@ -149,13 +187,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_add"
-            app:backgroundTint="#4CAF50"
-            app:tint="@android:color/white"
+            app:backgroundTint="#81CA86"
             app:layout_anchor="@id/bottom_app_bar"
-            app:layout_anchorGravity="center" />
+            app:layout_anchorGravity="center"
+            app:tint="@android:color/white" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

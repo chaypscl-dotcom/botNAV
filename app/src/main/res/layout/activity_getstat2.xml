@@ -2,64 +2,76 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#517754"
-    tools:context=".getstarted2">
+    android:background="#D9E2D9">
+
+
+
+    <TextView
+        android:id="@+id/textView10"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36dp"
+        android:layout_marginEnd="36dp"
+        android:layout_marginBottom="24dp"
+        android:text="Set alarms for expiring food items"
+        android:textAlignment="center"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/textView11"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/textView11"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="58dp"
+        android:layout_marginEnd="58dp"
+        android:layout_marginBottom="24dp"
+        android:text="Customize alarms to get timely alerts about expiring products"
+        android:textAlignment="center"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toTopOf="@+id/radioGroup2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@+id/button4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true" />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </RadioGroup>
 
     <Button
         android:id="@+id/button4"
-        android:layout_width="284dp"
-        android:layout_height="71dp"
+        android:layout_width="302dp"
+        android:layout_height="74dp"
+        android:layout_marginBottom="128dp"
         android:backgroundTint="#44B14C"
-        android:text="Get Started"
-        android:textSize="23dp"
+        android:text="Next"
+        android:textSize="23sp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="63dp"
-        tools:layout_editor_absoluteY="372dp" />
-
-    <ImageView
-        android:id="@+id/imageView10"
-        android:layout_width="346dp"
-        android:layout_height="377dp"
-        app:srcCompat="@drawable/screenshot_2025_11_26_at_12_38_03_pm_removebg_preview"
-        tools:layout_editor_absoluteX="49dp"
-        tools:layout_editor_absoluteY="400dp" />
-
-    <ImageView
-        android:id="@+id/imageView14"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:srcCompat="@drawable/bggg"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="-100dp" />
-
-    <ImageView
-        android:id="@+id/imageView11"
-        android:layout_width="95dp"
-        android:layout_height="106dp"
-        app:srcCompat="@drawable/active"
-        tools:layout_editor_absoluteX="158dp"
-        tools:layout_editor_absoluteY="64dp" />
-
-    <TextView
-        android:id="@+id/textView20"
-        android:layout_width="288dp"
-        android:layout_height="92dp"
-        android:text="Get reminders before your food expires."
-        android:textSize="25dp"
-        android:textStyle="bold"
-        tools:layout_editor_absoluteX="94dp"
-        tools:layout_editor_absoluteY="179dp" />
-
-    <TextView
-        android:id="@+id/textView21"
-        android:layout_width="212dp"
-        android:layout_height="50dp"
-        android:text="Sends timely notifications to help prevent food spoilage."
-        android:textSize="15dp"
-        tools:layout_editor_absoluteX="112dp"
-        tools:layout_editor_absoluteY="247dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

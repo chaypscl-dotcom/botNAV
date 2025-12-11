@@ -12,31 +12,37 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Foodsaver">
         <activity
-            android:name=".getstat3"
+            android:name=".GetStat1Activity"
             android:exported="false" />
         <activity
-            android:name=".getstat2"
+            android:name=".GetStat2Activity"
             android:exported="false" />
         <activity
-            android:name=".getstat1"
+            android:name=".GetStat3Activity"
             android:exported="false" />
         <activity
-            android:name=".changeepasss"
+            android:name=".RegisterActivity"
             android:exported="false" />
         <activity
-            android:name=".changeepass"
+            android:name=".HomeActivity"
             android:exported="false" />
         <activity
-            android:name=".proffile"
+            android:name=".InventoryActivity"
             android:exported="false" />
         <activity
-            android:name=".about"
+            android:name=".NotificationActivity"
             android:exported="false" />
         <activity
-            android:name=".getstarted3"
+            android:name=".ProfileActivity"
             android:exported="false" />
         <activity
-            android:name=".getstarted2"
+            android:name=".AddItemActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.foodsaver.changeepasss"
+            android:exported="false" />
+        <activity
+            android:name="com.example.foodsaver.about"
             android:exported="false" />
         <activity
             android:name=".MainActivity"

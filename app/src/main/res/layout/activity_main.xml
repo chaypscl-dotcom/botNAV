@@ -9,11 +9,10 @@
 
     <View
         android:id="@+id/view"
-        android:layout_width="410dp"
+        android:layout_width="0dp"
         android:layout_height="157dp"
         android:background="@drawable/shape_green"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -21,111 +20,132 @@
         android:id="@+id/icon_container"
         android:layout_width="167dp"
         android:layout_height="154dp"
+        android:layout_marginTop="106dp"
         app:cardCornerRadius="100dp"
         app:cardElevation="4dp"
-        tools:layout_editor_absoluteX="119dp"
-        tools:layout_editor_absoluteY="106dp">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/imageView2"
             android:layout_width="165dp"
             android:layout_height="136dp"
             android:layout_gravity="center"
-            app:srcCompat="@drawable/add_a_heading__19_" />
+            app:srcCompat="@drawable/add_a_heading__19_"
+            tools:ignore="ContentDescription" />
     </androidx.cardview.widget.CardView>
 
     <EditText
         android:id="@+id/editTextTextPassword"
         android:layout_width="324dp"
         android:layout_height="66dp"
+        android:layout_marginTop="16dp"
         android:background="@drawable/shape"
         android:ems="10"
         android:hint="Enter your password"
         android:inputType="textPassword"
-        tools:layout_editor_absoluteX="43dp"
-        tools:layout_editor_absoluteY="438dp" />
+        app:layout_constraintEnd_toEndOf="@+id/editTextTextEmailAddress"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="@+id/editTextTextEmailAddress"
+        app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
     <TextView
         android:id="@+id/textView2"
         android:layout_width="76dp"
         android:layout_height="26dp"
+        android:layout_marginTop="24dp"
         android:text="Password*"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="42dp"
-        tools:layout_editor_absoluteY="412dp" />
+        app:layout_constraintStart_toStartOf="@+id/editTextTextEmailAddress"
+        app:layout_constraintTop_toBottomOf="@+id/editTextTextEmailAddress"
+        tools:ignore="HardcodedText" />
 
     <EditText
         android:id="@+id/editTextTextEmailAddress"
         android:layout_width="324dp"
         android:layout_height="66dp"
+        android:layout_marginTop="20dp"
         android:background="@drawable/shape"
         android:ems="10"
         android:hint="Enter your email"
         android:inputType="textEmailAddress"
-        tools:layout_editor_absoluteX="42dp"
-        tools:layout_editor_absoluteY="347dp" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.54"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
 
     <TextView
         android:id="@+id/textView"
         android:layout_width="76dp"
         android:layout_height="26dp"
+        android:layout_marginTop="36dp"
         android:text="Email*"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="42dp"
-        tools:layout_editor_absoluteY="321dp" />
+        app:layout_constraintStart_toStartOf="@+id/editTextTextEmailAddress"
+        app:layout_constraintTop_toBottomOf="@+id/textView4"
+        tools:ignore="HardcodedText" />
 
     <View
-        android:id="@+id/view"
-        android:layout_width="442dp"
-        android:layout_height="119dp"
-        android:layout_marginTop="800dp"
+        android:id="@+id/footer_view"
+        android:layout_width="410dp"
+        android:layout_height="89dp"
         android:background="#44B14C"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.935"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <Button
         android:id="@+id/button2"
         android:layout_width="182dp"
         android:layout_height="50dp"
+        android:layout_marginTop="16dp"
         android:backgroundTint="#CBCBCB"
         android:text="Create Account"
         android:textColor="@color/black"
         android:textSize="8pt"
-        tools:layout_editor_absoluteX="119dp"
-        tools:layout_editor_absoluteY="594dp" />
+        app:layout_constraintEnd_toEndOf="@+id/button"
+        app:layout_constraintStart_toStartOf="@+id/button"
+        app:layout_constraintTop_toBottomOf="@+id/button" />
 
     <Button
         android:id="@+id/button"
         android:layout_width="328dp"
         android:layout_height="64dp"
+        android:layout_marginTop="16dp"
         android:backgroundTint="#44B14C"
         android:text="Log In"
         android:textColor="@color/white"
         android:textSize="8pt"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="49dp"
-        tools:layout_editor_absoluteY="521dp" />
+        app:layout_constraintEnd_toEndOf="@+id/editTextTextPassword"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/editTextTextPassword"
+        app:layout_constraintTop_toBottomOf="@+id/editTextTextPassword" />
 
     <TextView
         android:id="@+id/textView3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:text="Forgot Password?"
-        tools:layout_editor_absoluteX="149dp"
-        tools:layout_editor_absoluteY="740dp" />
+        app:layout_constraintEnd_toEndOf="@+id/button2"
+        app:layout_constraintStart_toStartOf="@+id/button2"
+        app:layout_constraintTop_toBottomOf="@+id/button2" />
 
     <TextView
         android:id="@+id/textView4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
         android:text="Food Saver"
         android:textSize="15pt"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="117dp"
-        tools:layout_editor_absoluteY="260dp" />
+        app:layout_constraintEnd_toEndOf="@+id/icon_container"
+        app:layout_constraintStart_toStartOf="@+id/icon_container"
+        app:layout_constraintTop_toBottomOf="@+id/icon_container"
+        tools:ignore="HardcodedText" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

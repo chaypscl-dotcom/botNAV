@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -5,71 +6,90 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <ImageView
+        android:id="@+id/imageView5"
+        android:layout_width="244dp"
+        android:layout_height="325dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="-59dp"
+        android:layout_marginStart="-23dp"
+        app:srcCompat="@drawable/screenshot_2025_11_26_at_1_26_26_pm_removebg_preview"
+        />
+
     <TextView
         android:id="@+id/textView8"
-        android:layout_width="338dp"
-        android:layout_height="93dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="191dp"
+        android:layout_marginEnd="36dp"
         android:text="Add groceries and track their expiry dates easily."
-        android:textSize="25dp"
+        android:textAlignment="center"
+        android:textSize="25sp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="36dp"
-        tools:layout_editor_absoluteY="191dp" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/textView9"
-        android:layout_width="279dp"
-        android:layout_height="51dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="58dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="58dp"
         android:text="Record items and monitor expiry dates in an organized manner."
-        android:textSize="15dp"
-        tools:layout_editor_absoluteX="58dp"
-        tools:layout_editor_absoluteY="273dp" />
+        android:textAlignment="center"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView8" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView9">
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true" />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </RadioGroup>
 
     <Button
         android:id="@+id/button3"
         android:layout_width="302dp"
         android:layout_height="74dp"
+        android:layout_marginTop="24dp"
         android:backgroundTint="#44B14C"
         android:text="Get Started"
-        android:textSize="23dp"
+        android:textSize="23sp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="54dp"
-        tools:layout_editor_absoluteY="349dp" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/radioGroup" />
 
     <ImageView
         android:id="@+id/imageView3"
-        android:layout_width="411dp"
-        android:layout_height="499dp"
-        app:srcCompat="@drawable/screenshot_2025_11_26_at_12_09_36_pm_removebg_preview"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="301dp" />
-
-    <!-- Replace with your move icon -->
-
-
-    <ImageView
-        android:id="@+id/imageView5"
-        android:layout_width="244dp"
-        android:layout_height="325dp"
-        app:srcCompat="@drawable/screenshot_2025_11_26_at_1_26_26_pm_removebg_preview"
-        tools:layout_editor_absoluteX="-23dp"
-        tools:layout_editor_absoluteY="-59dp" />
-
-    <RadioGroup
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        tools:layout_editor_absoluteX="143dp"
-        tools:layout_editor_absoluteY="333dp" />
-
-    <RadioGroup
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        tools:layout_editor_absoluteX="142dp"
-        tools:layout_editor_absoluteY="333dp" />
-
-    <RadioGroup
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        tools:layout_editor_absoluteX="164dp"
-        tools:layout_editor_absoluteY="333dp" />
+        android:layout_width="425dp"
+        android:layout_height="559dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:srcCompat="@drawable/screenshot_2025_11_26_at_12_09_36_pm_removebg_preview" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

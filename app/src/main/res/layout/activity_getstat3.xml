@@ -2,62 +2,74 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".getstarted3">
+    android:background="#D9E2D9">
 
-    <ImageView
-        android:id="@+id/imageView7"
-        android:layout_width="437dp"
-        android:layout_height="549dp"
-        app:srcCompat="@drawable/boarder_removebg_preview"
-        tools:layout_editor_absoluteX="-13dp"
-        tools:layout_editor_absoluteY="-75dp" />
+    <TextView
+        android:id="@+id/textView12"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36dp"
+        android:layout_marginEnd="36dp"
+        android:layout_marginBottom="24dp"
+        android:text="Personalize your profile and settings"
+        android:textAlignment="center"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/textView13"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-    <ImageView
-        android:id="@+id/imageView8"
-        android:layout_width="554dp"
-        android:layout_height="632dp"
-        app:srcCompat="@drawable/untitled_design_4_removebg_preview"
-        tools:layout_editor_absoluteX="-61dp"
-        tools:layout_editor_absoluteY="175dp" />
+    <TextView
+        android:id="@+id/textView13"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="58dp"
+        android:layout_marginEnd="58dp"
+        android:layout_marginBottom="24dp"
+        android:text="Personalize your profile and settings to fit your preferences."
+        android:textAlignment="center"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toTopOf="@+id/radioGroup3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@+id/button5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <RadioButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true" />
+    </RadioGroup>
 
     <Button
         android:id="@+id/button5"
-        android:layout_width="284dp"
-        android:layout_height="71dp"
+        android:layout_width="302dp"
+        android:layout_height="74dp"
+        android:layout_marginBottom="128dp"
         android:backgroundTint="#44B14C"
-        android:text="Get Started"
-        android:textSize="23dp"
+        android:text="Next"
+        android:textSize="23sp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="63dp"
-        tools:layout_editor_absoluteY="372dp" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-    <TextView
-        android:id="@+id/textView19"
-        android:layout_width="217dp"
-        android:layout_height="58dp"
-        android:text="Provides a clear overview of soon-to-expire, expired, and active items."
-        android:textSize="15dp"
-        tools:layout_editor_absoluteX="108dp"
-        tools:layout_editor_absoluteY="274dp" />
-
-    <TextView
-        android:id="@+id/textView18"
-        android:layout_width="265dp"
-        android:layout_height="87dp"
-        android:text="See what’s expiring soon and manage your groceries smarter."
-        android:textSize="25dp"
-        android:textStyle="bold"
-        tools:layout_editor_absoluteX="98dp"
-        tools:layout_editor_absoluteY="175dp" />
-
-    <ImageView
-        android:id="@+id/imageView12"
-        android:layout_width="528dp"
-        android:layout_height="611dp"
-        app:srcCompat="@drawable/untitled_design_4_removebg_preview_copy"
-        tools:layout_editor_absoluteX="-59dp"
-        tools:layout_editor_absoluteY="205dp" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -4,23 +4,28 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#555B6D">
+    android:background="#FFFFFF"
+    android:clipChildren="false"
+    android:clipToPadding="false">
 
     <View
         android:id="@+id/view15"
-        android:layout_width="413dp"
+        android:layout_width="0dp"
         android:layout_height="185dp"
-        tools:layout_editor_absoluteX="-1dp"
-        tools:layout_editor_absoluteY="-2dp"
-        android:background="@drawable/shape_green"/>
+        android:background="@drawable/shape_green"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imageView6"
         android:layout_width="99dp"
         android:layout_height="86dp"
-        app:srcCompat="@drawable/add_a_heading__15_"
-        tools:layout_editor_absoluteX="26dp"
-        tools:layout_editor_absoluteY="34dp"/>
+        android:layout_marginStart="26dp"
+        android:layout_marginTop="34dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/add_a_heading__15_" />
 
     <TextView
         android:id="@+id/textView40"
@@ -29,33 +34,43 @@
         android:text="FOOD SAVER"
         android:textColor="@color/white"
         android:textSize="15pt"
-        tools:layout_editor_absoluteX="115dp"
-        tools:layout_editor_absoluteY="57dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/imageView6"
+        app:layout_constraintStart_toEndOf="@+id/imageView6"
+        app:layout_constraintTop_toTopOf="@+id/imageView6" />
 
     <TextView
         android:id="@+id/textView43"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:text="Hello, what are we saving today?"
         android:textColor="@color/white"
-        tools:layout_editor_absoluteX="43dp"
-        tools:layout_editor_absoluteY="120dp" />
+        app:layout_constraintStart_toStartOf="@+id/imageView6"
+        app:layout_constraintTop_toBottomOf="@+id/imageView6" />
 
     <View
         android:id="@+id/view16"
-        android:layout_width="344dp"
-        android:layout_height="501dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="26dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="26dp"
+        android:layout_marginBottom="24dp"
         android:background="@color/white"
-        tools:layout_editor_absoluteX="33dp"
-        tools:layout_editor_absoluteY="240dp" />
+        app:layout_constraintBottom_toTopOf="@+id/coordinatorLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view15" />
 
     <ImageView
         android:id="@+id/imageView16"
         android:layout_width="60dp"
         android:layout_height="53dp"
-        app:srcCompat="@drawable/add_a_heading__19_"
-        tools:layout_editor_absoluteX="52dp"
-        tools:layout_editor_absoluteY="271dp" />
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="@+id/view16"
+        app:layout_constraintTop_toTopOf="@+id/view16"
+        app:srcCompat="@drawable/add_a_heading__19_" />
 
     <TextView
         android:id="@+id/textView44"
@@ -65,104 +80,128 @@
         android:textColor="#44B14C"
         android:textSize="19dp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="143dp"
-        tools:layout_editor_absoluteY="278dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/imageView16"
+        app:layout_constraintEnd_toEndOf="@+id/view16"
+        app:layout_constraintStart_toEndOf="@+id/imageView16"
+        app:layout_constraintTop_toTopOf="@+id/imageView16" />
 
     <TextView
         android:id="@+id/textView45"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
         android:text="Name*"
-        tools:layout_editor_absoluteX="69dp"
-        tools:layout_editor_absoluteY="338dp" />
+        app:layout_constraintStart_toStartOf="@+id/view16"
+        app:layout_constraintTop_toBottomOf="@+id/imageView16" />
 
     <EditText
         android:id="@+id/editTextText"
-        android:layout_width="269dp"
+        android:layout_width="0dp"
         android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="24dp"
         android:background="@drawable/shape"
         android:ems="10"
         android:hint="Eg. Milk"
         android:inputType="text"
-        tools:layout_editor_absoluteX="69dp"
-        tools:layout_editor_absoluteY="372dp" />
+        app:layout_constraintEnd_toEndOf="@+id/view16"
+        app:layout_constraintStart_toStartOf="@+id/textView45"
+        app:layout_constraintTop_toBottomOf="@+id/textView45" />
 
     <TextView
         android:id="@+id/textView46"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:text="Food Type*"
-        tools:layout_editor_absoluteX="69dp"
-        tools:layout_editor_absoluteY="422dp" />
+        app:layout_constraintStart_toStartOf="@+id/editTextText"
+        app:layout_constraintTop_toBottomOf="@+id/editTextText" />
 
     <Spinner
         android:id="@+id/spinner"
-        android:layout_width="269dp"
+        android:layout_width="0dp"
         android:layout_height="40dp"
+        android:layout_marginTop="8dp"
         android:background="@drawable/shape"
-        tools:layout_editor_absoluteX="69dp"
-        tools:layout_editor_absoluteY="448dp" />
+        app:layout_constraintEnd_toEndOf="@+id/editTextText"
+        app:layout_constraintStart_toStartOf="@+id/textView46"
+        app:layout_constraintTop_toBottomOf="@+id/textView46" />
 
     <TextView
         android:id="@+id/textView47"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:text="Expiry Date*"
-        tools:layout_editor_absoluteX="66dp"
-        tools:layout_editor_absoluteY="503dp" />
+        app:layout_constraintStart_toStartOf="@+id/spinner"
+        app:layout_constraintTop_toBottomOf="@+id/spinner" />
 
     <EditText
         android:id="@+id/editTextDate"
-        android:layout_width="265dp"
+        android:layout_width="0dp"
         android:layout_height="41dp"
+        android:layout_marginTop="8dp"
         android:background="@drawable/shape"
         android:ems="10"
         android:hint="2025-12-25"
         android:inputType="date"
-        tools:layout_editor_absoluteX="66dp"
-        tools:layout_editor_absoluteY="537dp" />
+        app:layout_constraintEnd_toEndOf="@+id/spinner"
+        app:layout_constraintStart_toStartOf="@+id/textView47"
+        app:layout_constraintTop_toBottomOf="@+id/textView47" />
 
     <TextView
         android:id="@+id/textView48"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:text="Photo*"
-        tools:layout_editor_absoluteX="66dp"
-        tools:layout_editor_absoluteY="588dp" />
+        app:layout_constraintStart_toStartOf="@+id/editTextDate"
+        app:layout_constraintTop_toBottomOf="@+id/editTextDate" />
 
     <Button
         android:id="@+id/button12"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="24dp"
         android:backgroundTint="#44B14C"
         android:text="Add Item"
-        tools:layout_editor_absoluteX="225dp"
-        tools:layout_editor_absoluteY="673dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/button13"
+        app:layout_constraintEnd_toEndOf="@+id/view16"
+        app:layout_constraintTop_toTopOf="@+id/button13" />
 
     <Button
         android:id="@+id/button13"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
         android:backgroundTint="#CBCBCB"
         android:text="Cancel"
-        tools:layout_editor_absoluteX="97dp"
-        tools:layout_editor_absoluteY="673dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/view16"
+        app:layout_constraintEnd_toStartOf="@+id/button12"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/view16" />
+
     <androidx.coordinatorlayout.widget.CoordinatorLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/coordinatorLayout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <com.google.android.material.bottomappbar.BottomAppBar
             android:id="@+id/bottom_app_bar"
+            style="@style/BottomAppBar.Rounded"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
+            android:backgroundTint="#44B14C"
             app:fabCradleMargin="10dp"
             app:fabCradleRoundedCornerRadius="20dp"
-            app:fabCradleVerticalOffset="10dp"
-            android:backgroundTint="#FFFFFF"
-            style="@style/Widget.MaterialComponents.BottomAppBar.Colored">
+            app:fabCradleVerticalOffset="10dp">
 
             <com.google.android.material.bottomnavigation.BottomNavigationView
                 android:id="@+id/bottom_navigation"
@@ -170,9 +209,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:background="@android:color/transparent"
-                app:menu="@menu/menu"
-                app:itemIconTint="#4CAF50"
-                app:itemTextColor="#4CAF50" />
+                app:itemIconTint="@color/bottom_nav_item_color"
+                app:itemTextColor="@color/bottom_nav_item_color"
+                app:menu="@menu/menu" />
 
         </com.google.android.material.bottomappbar.BottomAppBar>
 
@@ -181,13 +220,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_add"
-            app:backgroundTint="#4CAF50"
-            app:tint="@android:color/white"
+            app:backgroundTint="#81CA86"
             app:layout_anchor="@id/bottom_app_bar"
-            app:layout_anchorGravity="center" />
+            app:layout_anchorGravity="center"
+            app:tint="@android:color/white" />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

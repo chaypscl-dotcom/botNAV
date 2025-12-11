@@ -6,4 +6,12 @@
     </style>
 
     <style name="Theme.Foodsaver" parent="Base.Theme.Foodsaver" />
+
+    <style name="BottomAppBar.Rounded" parent="Widget.MaterialComponents.BottomAppBar.Colored">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.BottomAppBar</item>
+    </style>
+
+    <style name="ThemeOverlay.App.BottomAppBar" parent="">
+        <item name="colorOnSurface">@color/white</item>
+    </style>
 </resources>
