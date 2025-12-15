@@ -1,6 +1,7 @@
 package com.example.foodsaver;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -15,6 +16,8 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
+import org.json.JSONObject;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -28,28 +31,22 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Handles window insets
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        // INPUT FIELDS
         emailInput = findViewById(R.id.editTextTextEmailAddress);
         passwordInput = findViewById(R.id.editTextTextPassword);
 
-        // BUTTONS
         loginButton = findViewById(R.id.button);
         createAccountButton = findViewById(R.id.button2);
 
-        // LOGIN BUTTON → Connect to PHP
         loginButton.setOnClickListener(v -> attemptLogin());
 
-        // CREATE ACCOUNT BUTTON → Go to register screen
         createAccountButton.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, RegisterActivity.class);
-            startActivity(intent);
+            startActivity(new Intent(MainActivity.this, RegisterActivity.class));
         });
     }
 
@@ -58,43 +55,55 @@ public class MainActivity extends AppCompatActivity {
         String email = emailInput.getText().toString().trim();
         String password = passwordInput.getText().toString().trim();
 
-        // VALIDATION
         if (email.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // URL to your login.php
-        String url = "https://foodsaver.kesug.com/login.php"; // CHANGE THIS
+        String url = "http://10.0.2.2/api/login.php";
 
-        StringRequest request = new StringRequest(Request.Method.POST, url,
+        StringRequest request = new StringRequest(
+                Request.Method.POST,
+                url,
                 response -> {
+                    try {
+                        JSONObject json = new JSONObject(response);
 
-                    switch (response) {
-                        case "success":
-                            Toast.makeText(MainActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
+                        if (json.getBoolean("success")) {
 
-                            // Go to home page after login
-                            Intent intent = new Intent(MainActivity.this, GetStat1Activity.class);
-                            startActivity(intent);
+                            // 🔑 GET USER ID FROM SERVER
+                            int userId = json.getInt("user_id");
+
+                            // 💾 SAVE USER ID LOCALLY
+                            SharedPreferences prefs =
+                                    getSharedPreferences("FoodSaverPrefs", MODE_PRIVATE);
+                            SharedPreferences.Editor editor = prefs.edit();
+                            editor.putInt("user_id", userId);
+                            editor.apply();
+
+                            Toast.makeText(this,
+                                    "Login Successful",
+                                    Toast.LENGTH_SHORT).show();
+
+                            startActivity(new Intent(this, HomeActivity.class));
                             finish();
-                            break;
 
-                        case "wrong_password":
-                            Toast.makeText(MainActivity.this, "Incorrect Password", Toast.LENGTH_SHORT).show();
-                            break;
+                        } else {
+                            Toast.makeText(this,
+                                    json.getString("message"),
+                                    Toast.LENGTH_SHORT).show();
+                        }
 
-                        case "no_user":
-                            Toast.makeText(MainActivity.this, "Email Not Registered", Toast.LENGTH_SHORT).show();
-                            break;
-
-                        default:
-                            Toast.makeText(MainActivity.this, "Server Error: " + response, Toast.LENGTH_SHORT).show();
-                            break;
+                    } catch (Exception e) {
+                        Toast.makeText(this,
+                                "Response Error: " + response,
+                                Toast.LENGTH_LONG).show();
+                        e.printStackTrace();
                     }
-
                 },
-                error -> Toast.makeText(MainActivity.this, "Network Error", Toast.LENGTH_SHORT).show()
+                error -> Toast.makeText(this,
+                        "Network Error",
+                        Toast.LENGTH_SHORT).show()
         ) {
             @Override
             protected Map<String, String> getParams() {

@@ -96,7 +96,7 @@
         app:layout_constraintTop_toBottomOf="@+id/imageView16" />
 
     <EditText
-        android:id="@+id/editTextText"
+        android:id="@+id/itemName"
         android:layout_width="0dp"
         android:layout_height="40dp"
         android:layout_marginTop="8dp"
@@ -115,16 +115,16 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="Food Type*"
-        app:layout_constraintStart_toStartOf="@+id/editTextText"
-        app:layout_constraintTop_toBottomOf="@+id/editTextText" />
+        app:layout_constraintStart_toStartOf="@+id/itemName"
+        app:layout_constraintTop_toBottomOf="@+id/itemName" />
 
     <Spinner
-        android:id="@+id/spinner"
+        android:id="@+id/foodType"
         android:layout_width="0dp"
         android:layout_height="40dp"
         android:layout_marginTop="8dp"
         android:background="@drawable/shape"
-        app:layout_constraintEnd_toEndOf="@+id/editTextText"
+        app:layout_constraintEnd_toEndOf="@+id/itemName"
         app:layout_constraintStart_toStartOf="@+id/textView46"
         app:layout_constraintTop_toBottomOf="@+id/textView46" />
 
@@ -134,11 +134,11 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="Expiry Date*"
-        app:layout_constraintStart_toStartOf="@+id/spinner"
-        app:layout_constraintTop_toBottomOf="@+id/spinner" />
+        app:layout_constraintStart_toStartOf="@+id/foodType"
+        app:layout_constraintTop_toBottomOf="@+id/foodType" />
 
     <EditText
-        android:id="@+id/editTextDate"
+        android:id="@+id/expiryDate"
         android:layout_width="0dp"
         android:layout_height="41dp"
         android:layout_marginTop="8dp"
@@ -146,7 +146,7 @@
         android:ems="10"
         android:hint="2025-12-25"
         android:inputType="date"
-        app:layout_constraintEnd_toEndOf="@+id/spinner"
+        app:layout_constraintEnd_toEndOf="@+id/foodType"
         app:layout_constraintStart_toStartOf="@+id/textView47"
         app:layout_constraintTop_toBottomOf="@+id/textView47" />
 
@@ -155,30 +155,41 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Photo*"
-        app:layout_constraintStart_toStartOf="@+id/editTextDate"
-        app:layout_constraintTop_toBottomOf="@+id/editTextDate" />
+        android:text="Photo* (Optional)"
+        app:layout_constraintStart_toStartOf="@+id/expiryDate"
+        app:layout_constraintTop_toBottomOf="@+id/expiryDate" />
 
     <Button
-        android:id="@+id/button12"
+        android:id="@+id/btnUpload"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#CBCBCB"
+        android:text="Upload Photo"
+        app:layout_constraintEnd_toEndOf="@+id/expiryDate"
+        app:layout_constraintStart_toStartOf="@+id/textView48"
+        app:layout_constraintTop_toBottomOf="@+id/textView48" />
+
+    <Button
+        android:id="@+id/btnAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="24dp"
         android:backgroundTint="#44B14C"
         android:text="Add Item"
-        app:layout_constraintBottom_toBottomOf="@+id/button13"
+        app:layout_constraintBottom_toBottomOf="@+id/btnCancel"
         app:layout_constraintEnd_toEndOf="@+id/view16"
-        app:layout_constraintTop_toTopOf="@+id/button13" />
+        app:layout_constraintTop_toTopOf="@+id/btnCancel" />
 
     <Button
-        android:id="@+id/button13"
+        android:id="@+id/btnCancel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
         android:backgroundTint="#CBCBCB"
         android:text="Cancel"
         app:layout_constraintBottom_toBottomOf="@+id/view16"
-        app:layout_constraintEnd_toStartOf="@+id/button12"
+        app:layout_constraintEnd_toStartOf="@+id/btnAdd"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/view16" />
 

@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">foodsaver</string>
+    <string-array name="food_types">
+        <item>Dairy</item>
+        <item>Meat</item>
+        <item>Vegetable</item>
+        <item>Fruit</item>
+        <item>Grains</item>
+        <item>Others</item>
+    </string-array>
 </resources>
