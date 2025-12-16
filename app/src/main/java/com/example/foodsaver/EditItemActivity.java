@@ -20,7 +20,7 @@ public class EditItemActivity extends AppCompatActivity {
     Button btnUpdate;
     int itemId;
 
-    String URL_UPDATE = "http://10.0.2.2/foodsaver/update_item.php";
+    String URL_UPDATE = "http://10.0.2.2/api/update_item.php";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

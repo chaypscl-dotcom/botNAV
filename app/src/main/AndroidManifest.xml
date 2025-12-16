@@ -18,7 +18,8 @@
         <activity
             android:name=".GetStat2Activity"
             android:exported="false" />
-        <activity android:name=".EditItemActivity" />
+        <activity android:name=".EditItemActivity"
+            android:exported="false"/>
         <activity
             android:name=".GetStat3Activity"
             android:exported="false" />

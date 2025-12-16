@@ -51,7 +51,7 @@ public class AddItemActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.inventory);
+        setContentView(R.layout.add_item);
 
         initViews();
         loadUser();

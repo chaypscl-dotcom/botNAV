@@ -29,8 +29,8 @@ public class InventoryActivity extends AppCompatActivity {
     InventoryAdapter adapter;
     ArrayList<InventoryItem> itemList = new ArrayList<>();
 
-    String URL_GET = "http://10.0.2.2/foodsaver/get_items.php";
-    String URL_DELETE = "http://10.0.2.2/foodsaver/delete_item.php";
+    String URL_GET = "http://10.0.2.2/api/get_items.php";
+    String URL_DELETE = "http://10.0.2.2/api/delete_item.php";
 
     int userId;
 
