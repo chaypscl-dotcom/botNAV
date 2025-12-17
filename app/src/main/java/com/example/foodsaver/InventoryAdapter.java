@@ -17,15 +17,17 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
     Context context;
     List<InventoryItem> list;
 
+    // 🔥 Listener for EDIT & DELETE
     public interface OnItemActionListener {
         void onEdit(InventoryItem item);
         void onDelete(InventoryItem item);
     }
 
-    OnItemActionListener listener;
+    private OnItemActionListener listener;
 
+    // Setter for listener
     public void setOnItemActionListener(OnItemActionListener l) {
-        listener = l;
+        this.listener = l;
     }
 
     public InventoryAdapter(Context context, List<InventoryItem> list) {
@@ -41,15 +43,22 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ViewHolder h, int pos) {
-        InventoryItem item = list.get(pos);
+    public void onBindViewHolder(@NonNull ViewHolder h, int position) {
+        InventoryItem item = list.get(position);
 
         h.name.setText(item.getName());
         h.type.setText("Type: " + item.getType());
         h.expiry.setText("Expiry: " + item.getExpiry());
 
-        h.btnEdit.setOnClickListener(v -> listener.onEdit(item));
-        h.btnDelete.setOnClickListener(v -> listener.onDelete(item));
+        // EDIT button → send event to InventoryActivity
+        h.btnEdit.setOnClickListener(v -> {
+            if (listener != null) listener.onEdit(item);
+        });
+
+        // DELETE button → send event to InventoryActivity
+        h.btnDelete.setOnClickListener(v -> {
+            if (listener != null) listener.onDelete(item);
+        });
     }
 
     @Override
