@@ -1,7 +1,6 @@
 package com.example.foodsaver;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -45,9 +44,9 @@ public class MainActivity extends AppCompatActivity {
 
         loginButton.setOnClickListener(v -> attemptLogin());
 
-        createAccountButton.setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, RegisterActivity.class));
-        });
+        createAccountButton.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class))
+        );
     }
 
     private void attemptLogin() {
@@ -71,15 +70,10 @@ public class MainActivity extends AppCompatActivity {
 
                         if (json.getBoolean("success")) {
 
-                            // 🔑 GET USER ID FROM SERVER
                             int userId = json.getInt("user_id");
 
-                            // 💾 SAVE USER ID LOCALLY
-                            SharedPreferences prefs =
-                                    getSharedPreferences("FoodSaverPrefs", MODE_PRIVATE);
-                            SharedPreferences.Editor editor = prefs.edit();
-                            editor.putInt("user_id", userId);
-                            editor.apply();
+                            // ✅ SAVE USING SESSION MANAGER
+                            SessionManager.getInstance(this).saveUserId(userId);
 
                             Toast.makeText(this,
                                     "Login Successful",
@@ -98,7 +92,6 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(this,
                                 "Response Error: " + response,
                                 Toast.LENGTH_LONG).show();
-                        e.printStackTrace();
                     }
                 },
                 error -> Toast.makeText(this,

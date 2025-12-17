@@ -11,7 +11,7 @@ public class SessionManager {
     private static SessionManager instance;
     private SharedPreferences pref;
 
-    private SessionManager(Context context) {
+    public SessionManager(Context context) {
         pref = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 
