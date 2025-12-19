@@ -37,7 +37,7 @@ public class HomeActivity extends AppCompatActivity {
         // ===== SUMMARY TEXTVIEWS =====
         tvTotalItems = findViewById(R.id.tvTotalItems);
         tvExpiredItems = findViewById(R.id.tvExpiredItems);
-        view6 = findViewById(R.id.tvExpiringSoon);
+        view6 = findViewById(R.id.view6);
 
         // ===== RECYCLER VIEW =====
         RecyclerView recyclerExpiring = findViewById(R.id.recyclerExpiring);
@@ -113,14 +113,35 @@ public class HomeActivity extends AppCompatActivity {
         RequestQueue queue = Volley.newRequestQueue(this);
 
         JsonObjectRequest request = new JsonObjectRequest(
-                Request.Method.GET,
-                url,
-                null,
+                Request.Method.GET, url, null,
                 response -> {
                     try {
-                        tvTotalItems.setText(response.getInt("total") + "");
-                        tvExpiredItems.setText(response.getInt("expired") + " (in)");
-                        view6.setText(response.getInt("soon") + " items");
+                        int total = response.getInt("total");
+                        int expired = response.getInt("expired");
+                        int expSoon = response.getInt("expiring_soon");
+
+                        // TEXT FORMAT (matches screenshot)
+                        tvTotalItems.setText("Total Items:\n" + total);
+                        tvExpiredItems.setText("Expired Items:\n" + expired + " (in)");
+                        view6.setText("Expiring Soon:\n" + expSoon + " items");
+
+                        // COLORS
+                        tvTotalItems.setTextColor(
+                                getResources().getColor(android.R.color.holo_green_dark)
+                        );
+
+                        if (expired > 0) {
+                            tvExpiredItems.setTextColor(
+                                    getResources().getColor(android.R.color.holo_red_dark)
+                            );
+                        }
+
+                        if (expSoon > 0) {
+                            view6.setTextColor(
+                                    getResources().getColor(android.R.color.holo_orange_dark)
+                            );
+                        }
+
                     } catch (Exception e) {
                         e.printStackTrace();
                     }

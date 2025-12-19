@@ -45,8 +45,8 @@ public class ExpiringAdapter extends RecyclerView.Adapter<ExpiringAdapter.ViewHo
             holder.tvDaysLeft.setText("EXPIRED");
             holder.tvDaysLeft.setBackgroundResource(R.drawable.bg_days_red);
 
-        } else if (daysLeft <= 2) {
-            holder.tvDaysLeft.setText(daysLeft + " days left");
+        } else if (daysLeft <= 3) {
+            holder.tvDaysLeft.setText(daysLeft + " day" + (daysLeft > 1 ? "s" : "") + " left");
             holder.tvDaysLeft.setBackgroundResource(R.drawable.bg_days_yellow);
 
         } else {
@@ -74,12 +74,16 @@ public class ExpiringAdapter extends RecyclerView.Adapter<ExpiringAdapter.ViewHo
     private long calculateDaysLeft(String expiryDate) {
         try {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-            Date today = new Date();
+
+            // Normalize TODAY to midnight
+            Date today = sdf.parse(sdf.format(new Date()));
             Date expiry = sdf.parse(expiryDate);
 
             long diff = expiry.getTime() - today.getTime();
             return TimeUnit.MILLISECONDS.toDays(diff);
+
         } catch (Exception e) {
+            e.printStackTrace();
             return 0;
         }
     }

@@ -94,7 +94,9 @@
         android:layout_height="99dp"
         android:layout_marginStart="16dp"
         android:layout_marginBottom="32dp"
-        android:background="#DCDCDC"
+        android:background="@drawable/bg_rounded_gray"
+        android:gravity="center"
+        android:textAlignment="center"
         app:layout_constraintBottom_toTopOf="@id/coordinatorLayout"
         app:layout_constraintStart_toStartOf="parent"/>
 
@@ -102,7 +104,9 @@
         android:id="@+id/tvExpiredItems"
         android:layout_width="112dp"
         android:layout_height="99dp"
-        android:background="#DCDCDC"
+        android:background="@drawable/bg_rounded_gray"
+        android:gravity="center"
+        android:textAlignment="center"
         app:layout_constraintStart_toEndOf="@id/tvTotalItems"
         app:layout_constraintEnd_toStartOf="@id/view6"
         app:layout_constraintTop_toTopOf="@id/tvTotalItems"
@@ -113,7 +117,9 @@
         android:layout_width="112dp"
         android:layout_height="99dp"
         android:layout_marginEnd="16dp"
-        android:background="#DCDCDC"
+        android:background="@drawable/bg_rounded_gray"
+        android:gravity="center"
+        android:textAlignment="center"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/tvTotalItems"
         app:layout_constraintBottom_toBottomOf="@id/tvTotalItems"/>
