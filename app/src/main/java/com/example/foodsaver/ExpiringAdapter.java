@@ -1,60 +1,86 @@
+package com.example.foodsaver;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+
 public class ExpiringAdapter extends RecyclerView.Adapter<ExpiringAdapter.ViewHolder> {
 
-    Context context;
-    List<InventoryItem> list;
+    private List<ItemEntity> items = new ArrayList<>();
 
-    public ExpiringAdapter(Context context, List<InventoryItem> list) {
-        this.context = context;
-        this.list = list;
+    // Call this after fetching data from PHP
+    public void setItems(List<ItemEntity> items) {
+        this.items = items;
+        notifyDataSetChanged();
     }
 
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View v = LayoutInflater.from(context)
+        View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_expiring, parent, false);
-        return new ViewHolder(v);
+        return new ViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ViewHolder h, int position) {
-        InventoryItem item = list.get(position);
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        ItemEntity item = items.get(position);
 
-        h.name.setText(item.getName());
+        holder.tvItemName.setText(item.getName());
 
-        int daysLeft = item.getDaysLeft();
-        h.days.setText(daysLeft + (daysLeft == 1 ? " Day" : " Days"));
+        long daysLeft = calculateDaysLeft(item.getExpiryDate());
 
-        // 🔴🟡🟢 COLOR LOGIC
-        if (daysLeft <= 1) {
-            h.days.setBackgroundResource(R.drawable.bg_days_red);
-        } else if (daysLeft <= 3) {
-            h.days.setBackgroundResource(R.drawable.bg_days_yellow);
+        if (daysLeft <= 0) {
+            holder.tvDaysLeft.setText("EXPIRED");
+            holder.tvDaysLeft.setBackgroundResource(R.drawable.bg_days_red);
+
+        } else if (daysLeft <= 2) {
+            holder.tvDaysLeft.setText(daysLeft + " days left");
+            holder.tvDaysLeft.setBackgroundResource(R.drawable.bg_days_yellow);
+
         } else {
-            h.days.setBackgroundResource(R.drawable.bg_days_green);
+            holder.tvDaysLeft.setText(daysLeft + " days left");
+            holder.tvDaysLeft.setBackgroundResource(R.drawable.bg_days_green);
         }
-
-        h.use.setOnClickListener(v ->
-                Toast.makeText(context,
-                        "Used: " + item.getName(),
-                        Toast.LENGTH_SHORT).show()
-        );
     }
+
 
     @Override
     public int getItemCount() {
-        return list.size();
+        return items.size();
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView name, days;
-        Button use;
+        TextView tvItemName, tvDaysLeft;
 
-        ViewHolder(View v) {
-            super(v);
-            name = v.findViewById(R.id.tvItemName);
-            days = v.findViewById(R.id.tvDaysLeft);
-            use = v.findViewById(R.id.btnUse);
+        ViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvItemName = itemView.findViewById(R.id.tvItemName);
+            tvDaysLeft = itemView.findViewById(R.id.tvDaysLeft);
+        }
+    }
+
+    private long calculateDaysLeft(String expiryDate) {
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+            Date today = new Date();
+            Date expiry = sdf.parse(expiryDate);
+
+            long diff = expiry.getTime() - today.getTime();
+            return TimeUnit.MILLISECONDS.toDays(diff);
+        } catch (Exception e) {
+            return 0;
         }
     }
 }

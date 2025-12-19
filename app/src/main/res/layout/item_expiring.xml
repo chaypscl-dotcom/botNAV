@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="9dp"
+        android:padding="10dp"
         android:gravity="center_vertical">
 
         <!-- Item name FROM DATABASE -->
@@ -38,12 +38,7 @@
             android:layout_marginEnd="12dp"/>
 
         <!-- Use BUTTON -->
-        <Button
-            android:id="@+id/btnUse"
-            android:layout_width="90dp"
-            android:layout_height="40dp"
-            android:text="Use"
-            android:textAllCaps="false"/>
+
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
