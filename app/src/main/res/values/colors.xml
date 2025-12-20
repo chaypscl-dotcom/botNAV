@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="badge_red">#E53935</color>
+    <color name="badge_orange">#FB8C00</color>
+    <color name="badge_yellow">#FDD835</color>
+    <color name="badge_green">#43A047</color>
+
 </resources>

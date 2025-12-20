@@ -121,7 +121,7 @@ public class InventoryActivity extends AppCompatActivity {
                                     obj.getString("name"),
                                     obj.getString("food_type"),
                                     obj.getString("expiry_date"),
-                                    obj.optString("photo", "")
+                                    obj.optString("image_path", "")
                             ));
                         }
                     } catch (Exception e) {

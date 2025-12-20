@@ -6,48 +6,58 @@ import android.view.MenuItem;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import java.util.List;
+
 public class NotificationActivity extends AppCompatActivity {
+
+    RecyclerView recyclerView;
+    NotificationAdapter adapter;
+    NotificationDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_notif);
 
+        recyclerView = findViewById(R.id.recyclerNotifications);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        db = NotificationDatabase.getInstance(this);
+        List<NotificationEntity> notifications =
+                db.notificationDao().getAllNotifications();
+
+        adapter = new NotificationAdapter(notifications);
+        recyclerView.setAdapter(adapter);
+
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_notification);
-
-        bottomNavigationView.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
-            @Override
-            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-                int itemId = item.getItemId();
-                if (itemId == R.id.nav_home) {
-                    Intent intent = new Intent(NotificationActivity.this, HomeActivity.class);
-                    startActivity(intent);
-                    return true;
-                } else if (itemId == R.id.nav_inventory) {
-                    Intent intent = new Intent(NotificationActivity.this, InventoryActivity.class);
-                    startActivity(intent);
-                    return true;
-                } else if (itemId == R.id.nav_notification) {
-                    // Already on notification screen
-                    return true;
-                } else if (itemId == R.id.nav_profile) {
-                    Intent intent = new Intent(NotificationActivity.this, ProfileActivity.class);
-                    startActivity(intent);
-                    return true;
-                }
-                return false;
+        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                startActivity(new Intent(this, HomeActivity.class));
+                return true;
             }
+            if (id == R.id.nav_inventory) {
+                startActivity(new Intent(this, InventoryActivity.class));
+                return true;
+            }
+            if (id == R.id.nav_notification) return true;
+            if (id == R.id.nav_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+                return true;
+            }
+            return false;
         });
 
         FloatingActionButton fab = findViewById(R.id.fab_add);
-        fab.setOnClickListener(view -> {
-            Intent intent = new Intent(NotificationActivity.this, AddItemActivity.class);
-            startActivity(intent);
-        });
+        fab.setOnClickListener(v ->
+                startActivity(new Intent(this, AddItemActivity.class))
+        );
     }
 }

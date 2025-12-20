@@ -17,6 +17,11 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import androidx.work.WorkManager;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.ExistingPeriodicWorkPolicy;
+
+import java.util.concurrent.TimeUnit;
 
 import org.json.JSONObject;
 
@@ -31,8 +36,19 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.home);
+
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                "expiry_check",
+                ExistingPeriodicWorkPolicy.REPLACE,
+                new PeriodicWorkRequest.Builder(
+                        NotificationWorker.class,
+                        1,
+                        TimeUnit.DAYS
+                ).build()
+        );
 
         // ===== SUMMARY TEXTVIEWS =====
         tvTotalItems = findViewById(R.id.tvTotalItems);
