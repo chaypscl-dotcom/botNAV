@@ -6,7 +6,7 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-@Database(entities = {NotificationEntity.class}, version = 2)
+@Database(entities = {NotificationEntity.class}, version = 4) // 🔥 Version bumped to 4
 public abstract class NotificationDatabase extends RoomDatabase {
 
     private static NotificationDatabase instance;
@@ -20,11 +20,10 @@ public abstract class NotificationDatabase extends RoomDatabase {
                             NotificationDatabase.class,
                             "notification_db"
                     )
-                    .fallbackToDestructiveMigration() // 🔥 IMPORTANT
+                    .fallbackToDestructiveMigration()
                     .allowMainThreadQueries()
                     .build();
         }
         return instance;
     }
 }
-

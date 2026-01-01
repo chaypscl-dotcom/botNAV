@@ -2,7 +2,9 @@ package com.example.foodsaver;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Build;
 
 import androidx.annotation.NonNull;
@@ -17,6 +19,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Calendar;
 
 public class NotificationWorker extends Worker {
 
@@ -31,8 +34,14 @@ public class NotificationWorker extends Worker {
     public Result doWork() {
         createChannel();
 
+        // 🔥 Get current user ID to store notifications correctly
+        int currentUserId = SessionManager.getInstance(getApplicationContext()).getUserId();
+        if (currentUserId == -1) return Result.success(); // No user logged in
+
         try {
-            URL url = new URL("http://10.0.2.2/api/get_expiring_notifications.php");
+            // Note: Ideally the API should also take user_id, but if it returns all, 
+            // we at least tag them to the current user locally.
+            URL url = new URL("http://10.0.2.2/api/get_expiring_notifications.php?user_id=" + currentUserId);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
 
@@ -47,27 +56,58 @@ public class NotificationWorker extends Worker {
             }
 
             JSONArray array = new JSONArray(json.toString());
-
             NotificationDatabase db =
                     NotificationDatabase.getInstance(getApplicationContext());
 
-            for (int i = 0; i < array.length(); i++) {
-                JSONObject obj = array.getJSONObject(i);
+            Calendar cal = Calendar.getInstance();
+            cal.set(Calendar.HOUR_OF_DAY, 0);
+            cal.set(Calendar.MINUTE, 0);
+            cal.set(Calendar.SECOND, 0);
+            long startOfDay = cal.getTimeInMillis();
 
-                String title = obj.getString("title");
-                String message = obj.getString("message");
+            cal.set(Calendar.HOUR_OF_DAY, 23);
+            cal.set(Calendar.MINUTE, 59);
+            cal.set(Calendar.SECOND, 59);
+            long endOfDay = cal.getTimeInMillis();
+
+            for (int i = 0; i < array.length(); i++) {
+
+                JSONObject obj = array.getJSONObject(i);
+                String itemName = obj.optString("name", "An item"); 
                 int daysLeft = obj.getInt("days_left");
 
-                showNotification(title, message);
+                String title;
+                String message;
 
-                db.notificationDao().insert(
-                        new NotificationEntity(
-                                title,
-                                message,
-                                System.currentTimeMillis(),
-                                daysLeft
-                        )
-                );
+                if (daysLeft < 0) {
+                    title = "❌ Item Expired";
+                    message = itemName + " has already expired!";
+                } else if (daysLeft == 0) {
+                    title = "⏰ Expires Today";
+                    message = itemName + " expires today!";
+                } else if (daysLeft <= 5) {
+                    title = "⚠️ Expiring Soon";
+                    message = itemName + " expires in " + daysLeft + " days";
+                } else {
+                    continue;
+                }
+
+                // 🔥 Check exists per user
+                int count = db.notificationDao().checkExists(currentUserId, title, message, startOfDay, endOfDay);
+                
+                if (count == 0) {
+                    showNotification(title, message, itemName);
+
+                    db.notificationDao().insert(
+                            new NotificationEntity(
+                                    currentUserId, // 🔥 Store user ID
+                                    title,
+                                    message,
+                                    System.currentTimeMillis(),
+                                    daysLeft
+                            )
+                    );
+                }
             }
 
             return Result.success();
@@ -78,20 +118,33 @@ public class NotificationWorker extends Worker {
         }
     }
 
-    private void showNotification(String title, String message) {
+    private void showNotification(String title, String message, String itemName) {
+        Context context = getApplicationContext();
+        
+        Intent intent = new Intent(context, InventoryActivity.class);
+        intent.putExtra("search_query", itemName);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        
+        PendingIntent pendingIntent = PendingIntent.getActivity(
+                context, 
+                (int) System.currentTimeMillis(), 
+                intent, 
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT
+        );
+
         NotificationManager manager =
-                (NotificationManager) getApplicationContext()
-                        .getSystemService(Context.NOTIFICATION_SERVICE);
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
 
         NotificationCompat.Builder builder =
-                new NotificationCompat.Builder(getApplicationContext(), CHANNEL_ID)
+                new NotificationCompat.Builder(context, CHANNEL_ID)
                         .setSmallIcon(R.drawable.ic_notification)
                         .setContentTitle(title)
                         .setContentText(message)
                         .setPriority(NotificationCompat.PRIORITY_HIGH)
+                        .setContentIntent(pendingIntent)
                         .setAutoCancel(true);
 
-        manager.notify((int) System.currentTimeMillis(), builder.build());
+        manager.notify((int) title.hashCode() + (int) System.currentTimeMillis(), builder.build());
     }
 
     private void createChannel() {
@@ -104,7 +157,8 @@ public class NotificationWorker extends Worker {
                     );
 
             NotificationManager manager =
-                    getApplicationContext().getSystemService(NotificationManager.class);
+                    getApplicationContext()
+                            .getSystemService(NotificationManager.class);
 
             manager.createNotificationChannel(channel);
         }

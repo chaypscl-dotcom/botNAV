@@ -42,14 +42,17 @@ public class ExpiringAdapter extends RecyclerView.Adapter<ExpiringAdapter.ViewHo
         long daysLeft = calculateDaysLeft(item.getExpiryDate());
 
         if (daysLeft <= 0) {
+            holder.tvBadge.setText("🚨");
             holder.tvDaysLeft.setText("EXPIRED");
             holder.tvDaysLeft.setBackgroundResource(R.drawable.bg_days_red);
 
         } else if (daysLeft <= 3) {
+            holder.tvBadge.setText("⚠️");
             holder.tvDaysLeft.setText(daysLeft + " day" + (daysLeft > 1 ? "s" : "") + " left");
             holder.tvDaysLeft.setBackgroundResource(R.drawable.bg_days_yellow);
 
         } else {
+            holder.tvBadge.setText("✅");
             holder.tvDaysLeft.setText(daysLeft + " days left");
             holder.tvDaysLeft.setBackgroundResource(R.drawable.bg_days_green);
         }
@@ -62,12 +65,13 @@ public class ExpiringAdapter extends RecyclerView.Adapter<ExpiringAdapter.ViewHo
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvItemName, tvDaysLeft;
+        TextView tvItemName, tvDaysLeft, tvBadge;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvItemName = itemView.findViewById(R.id.tvItemName);
             tvDaysLeft = itemView.findViewById(R.id.tvDaysLeft);
+            tvBadge = itemView.findViewById(R.id.tvBadge);
         }
     }
 

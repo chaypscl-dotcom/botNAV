@@ -3,20 +3,23 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:background="#E9E9E9"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipChildren="false"
     android:clipToPadding="false">
 
     <!-- GREEN HEADER -->
+
     <View
         android:id="@+id/view"
         android:layout_width="0dp"
         android:layout_height="185dp"
         android:background="@drawable/shape_green"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imageView4"
@@ -32,99 +35,194 @@
         android:id="@+id/textView5"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="FOOD SAVER"
+        android:text="FoodSaver"
         android:textColor="@color/white"
         android:textSize="15pt"
+        android:fontFamily="@font/bricolage_grotesque"
         app:layout_constraintTop_toTopOf="@id/imageView4"
         app:layout_constraintBottom_toBottomOf="@id/imageView4"
         app:layout_constraintStart_toEndOf="@id/imageView4"/>
+
+    <!-- ALLOW NOTIFICATION BUTTON -->
 
     <TextView
         android:id="@+id/textView6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
         android:layout_marginTop="8dp"
         android:text="Hello, what are we saving today?"
         android:textColor="@color/white"
-        app:layout_constraintTop_toBottomOf="@id/imageView4"
-        app:layout_constraintStart_toStartOf="@id/imageView4"/>
+        android:fontFamily="@font/bricolage_grotesque"
+
+        app:layout_constraintStart_toStartOf="@id/imageView4"
+        app:layout_constraintTop_toBottomOf="@id/imageView4" />
+
+    <Button
+        android:id="@+id/btnAllowNotifications"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🔔 Allow Notifications"
+        android:textColor="@color/white"
+        android:visibility="gone"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/textView6"
+        app:layout_constraintBottom_toBottomOf="@id/textView6"
+        android:layout_marginEnd="16dp" />
 
     <!-- EXPIRING SOON TITLE -->
     <TextView
         android:id="@+id/tvExpiringSoon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="8dp"
         android:text="Expiring Soon"
+        android:textColor="#44B14C"
         android:textSize="21sp"
         android:textStyle="bold"
-        android:textColor="#44B14C"
-        android:layout_marginStart="26dp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@id/view"
-        app:layout_constraintStart_toStartOf="parent"/>
-
-    <!-- EXPIRING SOON RECYCLER VIEW -->
-
-    <!-- SUMMARY CARDS -->
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerExpiring"
-        android:layout_width="360dp"
-        android:layout_height="250dp"
-        android:padding="1dp"
-
-        app:layout_constraintBottom_toTopOf="@id/tvTotalItems"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_max="220dp"
-
-
+        android:fontFamily="@font/bricolage_grotesque"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/view" />
 
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/containerExpiring"
+        android:layout_width="0dp"
+        android:layout_height="260dp"
+        android:layout_marginStart="26dp"
+        android:layout_marginEnd="26dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:strokeColor="#A9A9A9"
+        app:strokeWidth="1dp"
+        app:layout_constraintBottom_toTopOf="@id/cardDistribution"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvExpiringSoon"
-        app:layout_constraintVertical_bias="0.048"
-        tools:listitem="@layout/item_expiring" />
+        app:layout_constraintVertical_bias="0.1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerExpiring"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fadeScrollbars="true"
+            android:padding="12dp"
+            android:scrollbars="vertical"
+            tools:listitem="@layout/item_expiring" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- FOOD DISTRIBUTION CONTAINER -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardDistribution"
+        android:layout_width="0dp"
+        android:layout_height="160dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/containerExpiring"
+        app:layout_constraintBottom_toTopOf="@id/tvTotalItems"
+        app:layout_constraintStart_toStartOf="@id/containerExpiring"
+        app:layout_constraintEnd_toEndOf="@id/containerExpiring">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Food Type Distribution"
+                android:textColor="#44B14C"
+                android:textSize="18sp"
+                android:fontFamily="@font/bricolage_grotesque"
+
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <com.example.foodsaver.PieChartView
+                    android:id="@+id/pieChartDistribution"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"/>
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="16dp">
+
+                    <LinearLayout
+                        android:id="@+id/legendContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_vertical"/>
+                </ScrollView>
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <TextView
         android:id="@+id/tvTotalItems"
-        android:layout_width="112dp"
+        android:layout_width="0dp"
         android:layout_height="99dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginBottom="24dp"
         android:background="@drawable/bg_rounded_gray"
         android:elevation="6dp"
         android:gravity="center"
         android:outlineProvider="background"
         android:textAlignment="center"
+        android:textStyle="bold"
+        android:fontFamily="@font/bricolage_grotesque"
         app:layout_constraintBottom_toTopOf="@id/coordinatorLayout"
-        app:layout_constraintStart_toStartOf="parent"/>
+        app:layout_constraintEnd_toStartOf="@id/tvExpiredItems"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="@id/containerExpiring"/>
 
     <TextView
         android:id="@+id/tvExpiredItems"
-        android:layout_width="112dp"
+        android:layout_width="0dp"
         android:layout_height="99dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
         android:background="@drawable/bg_rounded_gray"
         android:elevation="6dp"
         android:gravity="center"
         android:outlineProvider="background"
         android:textAlignment="center"
-        app:layout_constraintStart_toEndOf="@id/tvTotalItems"
+        android:textStyle="bold"
+        android:fontFamily="@font/bricolage_grotesque"
+        app:layout_constraintBottom_toBottomOf="@id/tvTotalItems"
         app:layout_constraintEnd_toStartOf="@id/view6"
-        app:layout_constraintTop_toTopOf="@id/tvTotalItems"
-        app:layout_constraintBottom_toBottomOf="@id/tvTotalItems"/>
+        app:layout_constraintStart_toEndOf="@id/tvTotalItems"
+        app:layout_constraintTop_toTopOf="@id/tvTotalItems"/>
 
     <TextView
         android:id="@+id/view6"
-        android:layout_width="112dp"
+        android:layout_width="0dp"
         android:layout_height="99dp"
-        android:layout_marginEnd="16dp"
         android:background="@drawable/bg_rounded_gray"
         android:elevation="6dp"
         android:gravity="center"
         android:outlineProvider="background"
         android:textAlignment="center"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tvTotalItems"
-        app:layout_constraintBottom_toBottomOf="@id/tvTotalItems"/>
+        android:textStyle="bold"
+        android:fontFamily="@font/bricolage_grotesque"
+        app:layout_constraintBottom_toBottomOf="@id/tvTotalItems"
+        app:layout_constraintEnd_toEndOf="@id/containerExpiring"
+        app:layout_constraintStart_toEndOf="@id/tvExpiredItems"
+        app:layout_constraintTop_toTopOf="@id/tvTotalItems"/>
 
     <!-- BOTTOM BAR -->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -150,6 +248,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
+                app:itemActiveIndicatorStyle="@null"
                 app:itemIconTint="@color/bottom_nav_item_color"
                 app:itemTextColor="@color/bottom_nav_item_color"
                 app:menu="@menu/menu"/>

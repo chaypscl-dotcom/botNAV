@@ -6,14 +6,24 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
     app:cardCornerRadius="14dp"
-    app:cardElevation="3dp">
+    app:cardElevation="3dp"
+    app:cardBackgroundColor="@android:color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="10dp"
+        android:padding="12dp"
         android:gravity="center_vertical">
+
+        <!-- Emoji Badge -->
+        <TextView
+            android:id="@+id/tvBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:layout_marginEnd="12dp"
+            android:text="🚨" />
 
         <!-- Item name FROM DATABASE -->
         <TextView
@@ -21,24 +31,22 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textSize="15sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#000000"/>
 
-        <!-- Days left badge (FROM CALENDAR) -->
+        <!-- Days left badge (Styled like Notifications) -->
         <TextView
             android:id="@+id/tvDaysLeft"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="10dp"
+            android:paddingHorizontal="12dp"
             android:paddingVertical="4dp"
-            android:textSize="12sp"
+            android:textSize="11sp"
+            android:textStyle="bold"
             android:textColor="@android:color/white"
-            android:background="@drawable/bg_days_red"
-            android:layout_marginEnd="12dp"/>
-
-        <!-- Use BUTTON -->
-
+            android:background="@drawable/badge_red"
+            android:gravity="center"/>
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -2,10 +2,11 @@ package com.example.foodsaver;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.MenuItem;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -20,6 +21,8 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +33,8 @@ public class InventoryActivity extends AppCompatActivity {
     InventoryAdapter adapter;
     List<InventoryItem> itemList = new ArrayList<>();
     int userId;
+    EditText etSearch;
+    BottomNavigationView bottomNavigationView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,27 +52,45 @@ public class InventoryActivity extends AppCompatActivity {
             return;
         }
 
-        // 📋 RecyclerView setup
+        // 📋 UI Setup
+        etSearch = findViewById(R.id.etSearch);
         recyclerView = findViewById(R.id.recyclerInventory);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new InventoryAdapter(this, itemList);
         recyclerView.setAdapter(adapter);
 
+        // 🔍 Search Bar Logic
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                adapter.filter(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+
         // 🔗 Connect Adapter Buttons
         adapter.setOnItemActionListener(new InventoryAdapter.OnItemActionListener() {
             @Override
             public void onEdit(InventoryItem item) {
-                Intent intent = new Intent(InventoryActivity.this, EditItemActivity.class);
-                intent.putExtra("item_id", item.getId());
-                intent.putExtra("item_name", item.getName());
-                intent.putExtra("item_type", item.getType());
-                intent.putExtra("item_expiry", item.getExpiry());
-                startActivity(intent);
+                AddItemBottomSheet sheet = AddItemBottomSheet.newInstance(
+                        item.getId(),
+                        item.getName(),
+                        item.getType(),
+                        item.getExpiry(),
+                        item.getImage() 
+                );
+                sheet.setOnItemSavedListener(() -> loadItems());
+                sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
             }
 
             @Override
             public void onDelete(InventoryItem item) {
-                deleteItem(item.getId());
+                showDeleteConfirmation(item);
             }
         });
 
@@ -75,11 +98,14 @@ public class InventoryActivity extends AppCompatActivity {
 
         // ➕ FAB
         FloatingActionButton fab = findViewById(R.id.fab_add);
-        fab.setOnClickListener(view ->
-                startActivity(new Intent(InventoryActivity.this, AddItemActivity.class)));
+        fab.setOnClickListener(v -> {
+                AddItemBottomSheet sheet = new AddItemBottomSheet();
+                sheet.setOnItemSavedListener(() -> loadItems());
+                sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
+        });
 
         // 🔽 Bottom Navigation
-        BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
+        bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_inventory);
 
         bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
@@ -102,7 +128,14 @@ public class InventoryActivity extends AppCompatActivity {
         });
     }
 
-    // 🌐 Load items from database
+    private void showDeleteConfirmation(InventoryItem item) {
+        DeleteConfirmationBottomSheet sheet = new DeleteConfirmationBottomSheet(
+                item.getName(),
+                () -> deleteItem(item.getId())
+        );
+        sheet.show(getSupportFragmentManager(), "DeleteConfirmationBottomSheet");
+    }
+
     private void loadItems() {
         String url = "http://10.0.2.2/api/get_item.php?user_id=" + userId;
 
@@ -124,11 +157,24 @@ public class InventoryActivity extends AppCompatActivity {
                                     obj.optString("image_path", "")
                             ));
                         }
+
+                        Collections.sort(itemList, (o1, o2) -> Integer.compare(o1.getDaysLeft(), o2.getDaysLeft()));
+
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
 
-                    adapter.notifyDataSetChanged();
+                    adapter.updateList(itemList);
+                    
+                    // 🔥 Handle search from notification
+                    String query = getIntent().getStringExtra("search_query");
+                    if (query != null) {
+                        etSearch.setText(query);
+                        adapter.filter(query);
+                        getIntent().removeExtra("search_query"); // Clear it so it doesn't search again on rotate
+                    } else {
+                        adapter.filter(etSearch.getText().toString());
+                    }
                 },
                 error ->
                         Toast.makeText(this, "Failed to load items", Toast.LENGTH_SHORT).show()
@@ -137,7 +183,6 @@ public class InventoryActivity extends AppCompatActivity {
         Volley.newRequestQueue(this).add(request);
     }
 
-    // ❌ DELETE item
     public void deleteItem(int itemId) {
         String url = "http://10.0.2.2/api/delete_items.php";
 
@@ -166,5 +211,6 @@ public class InventoryActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         loadItems();
+        BadgeHelper.updateNotificationBadge(this, bottomNavigationView);
     }
 }

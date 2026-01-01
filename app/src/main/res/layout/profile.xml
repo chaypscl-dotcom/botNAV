@@ -4,52 +4,84 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#555B6D"
+    android:background="#F5F5F5"
     android:clipChildren="false"
     android:clipToPadding="false">
 
+    <!-- Top Header Background -->
     <View
-        android:id="@+id/view3"
-        android:layout_width="0dp"
-        android:layout_height="185dp"
+        android:id="@+id/viewHeaderBackground"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
         android:background="@drawable/prof_curve_green"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/icon_container"
-        android:layout_width="155dp"
-        android:layout_height="154dp"
-        android:layout_marginTop="114dp"
-        app:cardCornerRadius="100dp"
-        app:cardElevation="4dp"
+    <TextView
+        android:id="@+id/tvProfileHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:fontFamily="@font/bricolage_grotesque"
+        android:text="Profile"
+        android:textColor="@color/white"
+        android:textSize="28sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        android:id="@+id/tvUserName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:fontFamily="@font/bricolage_grotesque"
+        android:text="User Name"
+        android:textColor="#333333"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvProfileHeader" />
+
+    <TextView
+        android:id="@+id/tvUserEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="user@example.com"
+        android:textColor="#757575"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvUserName" />
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
         android:fillViewport="true"
         app:layout_constraintBottom_toTopOf="@+id/coordinatorLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/icon_container">
+        app:layout_constraintTop_toBottomOf="@+id/tvUserEmail">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
 
             <TextView
                 android:id="@+id/textView16"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="26dp"
+                android:layout_marginStart="24dp"
                 android:layout_marginTop="24dp"
-                android:text="Accounts"
-                android:textSize="18sp"
+                android:fontFamily="@font/bricolage_grotesque"
+                android:text="Account"
+                android:textColor="#4CAF50"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -59,8 +91,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="10dp"
+                android:layout_marginTop="8dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -78,6 +110,7 @@
                         android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="16dp">
 
@@ -85,22 +118,25 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:contentDescription="Edit Profile"
-                            android:src="@drawable/user" />
+                            android:src="@drawable/user"
+                            app:tint="#4CAF50" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
                             android:layout_marginStart="16dp"
+                            android:layout_weight="1"
                             android:text="Edit Profile"
+                            android:textColor="#333333"
                             android:textSize="16sp" />
+
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginHorizontal="16dp"
-                        android:background="#E0E0E0" />
+                        android:background="#F0F0F0" />
 
                     <LinearLayout
                         android:id="@+id/option_change_password"
@@ -109,6 +145,7 @@
                         android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="16dp">
 
@@ -116,14 +153,16 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:contentDescription="Change Password"
-                            android:src="@drawable/key" />
+                            android:src="@drawable/key"
+                            app:tint="#4CAF50" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
                             android:layout_marginStart="16dp"
+                            android:layout_weight="1"
                             android:text="Change Password"
+                            android:textColor="#333333"
                             android:textSize="16sp" />
 
                     </LinearLayout>
@@ -135,8 +174,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Setting"
-                android:textSize="18sp"
+                android:fontFamily="@font/bricolage_grotesque"
+                android:text="Settings"
+                android:textColor="#4CAF50"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="@+id/textView16"
                 app:layout_constraintTop_toBottomOf="@+id/card_accounts" />
@@ -146,8 +187,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="10dp"
+                android:layout_marginTop="8dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -159,43 +200,13 @@
                     android:orientation="vertical">
 
                     <LinearLayout
-                        android:id="@+id/option_language"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:orientation="horizontal"
-                        android:padding="16dp">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="16dp"
-                            android:contentDescription="Language"
-                            android:src="@drawable/edit" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:layout_marginStart="16dp"
-                            android:text="Language"
-                            android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginHorizontal="16dp"
-                        android:background="#E0E0E0" />
-
-                    <LinearLayout
                         android:id="@+id/option_about"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="16dp">
 
@@ -203,15 +214,53 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:contentDescription="About"
-                            android:src="@drawable/about" />
+                            android:src="@drawable/about"
+                            app:tint="#4CAF50" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
                             android:layout_marginStart="16dp"
-                            android:text="About"
+                            android:layout_weight="1"
+                            android:text="About Us"
+                            android:textColor="#333333"
                             android:textSize="16sp" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginHorizontal="16dp"
+                        android:background="#F0F0F0" />
+
+                    <LinearLayout
+                        android:id="@+id/option_logout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="Logout"
+                            android:src="@drawable/edit"
+                            app:tint="#F44336" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:text="Logout"
+                            android:textColor="#F44336"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
 
                     </LinearLayout>
 
@@ -236,7 +285,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            android:backgroundTint="#44B14C"
+            android:backgroundTint="#4CAF50"
             app:fabCradleMargin="10dp"
             app:fabCradleRoundedCornerRadius="20dp"
             app:fabCradleVerticalOffset="10dp">
@@ -247,6 +296,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:background="@android:color/transparent"
+                app:itemActiveIndicatorStyle="@null"
                 app:itemIconTint="@color/bottom_nav_item_color"
                 app:itemTextColor="@color/bottom_nav_item_color"
                 app:menu="@menu/menu" />

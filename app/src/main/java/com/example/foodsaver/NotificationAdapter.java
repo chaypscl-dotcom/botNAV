@@ -1,5 +1,6 @@
 package com.example.foodsaver;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -54,6 +55,19 @@ public class NotificationAdapter
             holder.tvBadge.setText("EXPIRING");
             holder.tvBadge.setBackgroundResource(R.drawable.badge_yellow);
         }
+
+        // 🔥 Deep link to inventory when clicking the notification in the list
+        holder.itemView.setOnClickListener(v -> {
+            // Extract the item name from the message (assumes message starts with the item name)
+            // Or better, we can improve the logic to store the item name specifically.
+            // For now, we'll try to parse it or use the message structure.
+            String message = n.message;
+            String itemName = message.split(" ")[0]; // Very basic parsing
+
+            Intent intent = new Intent(v.getContext(), InventoryActivity.class);
+            intent.putExtra("search_query", itemName);
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override

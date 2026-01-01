@@ -5,20 +5,15 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-
-
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/bastalogo"
         android:label="Foodsaver"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@mipmap/bastalogo"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Foodsaver"
-
-        >
-
+        android:theme="@style/Theme.Foodsaver">
 
         <activity
             android:name=".GetStat1Activity"
@@ -49,19 +44,13 @@
         <activity
             android:name=".AddItemActivity"
             android:exported="false" />
-        <activity
-            android:name="com.example.foodsaver.changeepasss"
-            android:exported="false" />
-        <activity
-            android:name="com.example.foodsaver.about"
-            android:exported="false" />
+
 
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
