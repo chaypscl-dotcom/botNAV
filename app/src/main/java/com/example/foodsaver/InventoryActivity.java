@@ -1,13 +1,22 @@
 package com.example.foodsaver;
 
 import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -22,7 +31,6 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,7 +49,6 @@ public class InventoryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.inventory);
 
-        // 🔐 Load user ID from session
         SessionManager sessionManager = SessionManager.getInstance(this);
         userId = sessionManager.getUserId();
 
@@ -52,165 +59,177 @@ public class InventoryActivity extends AppCompatActivity {
             return;
         }
 
-        // 📋 UI Setup
         etSearch = findViewById(R.id.etSearch);
         recyclerView = findViewById(R.id.recyclerInventory);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new InventoryAdapter(this, itemList);
         recyclerView.setAdapter(adapter);
 
-        // 🔍 Search Bar Logic
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                adapter.filter(s.toString());
-            }
-
+            public void onTextChanged(CharSequence s, int start, int before, int count) { adapter.filter(s.toString()); }
             @Override
             public void afterTextChanged(Editable s) {}
         });
 
-        // 🔗 Connect Adapter Buttons
         adapter.setOnItemActionListener(new InventoryAdapter.OnItemActionListener() {
             @Override
             public void onEdit(InventoryItem item) {
-                AddItemBottomSheet sheet = AddItemBottomSheet.newInstance(
-                        item.getId(),
-                        item.getName(),
-                        item.getType(),
-                        item.getExpiry(),
-                        item.getImage() 
-                );
+                AddItemBottomSheet sheet = AddItemBottomSheet.newInstance(item.getId(), item.getName(), item.getType(), item.getExpiry(), item.getImage());
                 sheet.setOnItemSavedListener(() -> loadItems());
                 sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
             }
-
             @Override
-            public void onDelete(InventoryItem item) {
-                showDeleteConfirmation(item);
-            }
+            public void onDelete(InventoryItem item) { showDeleteConfirmation(item); }
+            @Override
+            public void onConsumed(InventoryItem item, int position) { swipeDelete(item, position); }
+            @Override
+            public void onWaste(InventoryItem item, int position) { swipeDelete(item, position); }
         });
 
+        setupSwipeActions();
         loadItems();
 
-        // ➕ FAB
-        FloatingActionButton fab = findViewById(R.id.fab_add);
-        fab.setOnClickListener(v -> {
-                AddItemBottomSheet sheet = new AddItemBottomSheet();
-                sheet.setOnItemSavedListener(() -> loadItems());
-                sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
-        });
+        findViewById(R.id.fab_add).setOnClickListener(v -> showChooseMethodSheet());
 
-        // 🔽 Bottom Navigation
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_inventory);
-
-        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
+        bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
-
-            if (itemId == R.id.nav_home) {
-                startActivity(new Intent(InventoryActivity.this, HomeActivity.class));
-                return true;
-            } else if (itemId == R.id.nav_inventory) {
-                return true;
-            } else if (itemId == R.id.nav_notification) {
-                startActivity(new Intent(InventoryActivity.this, NotificationActivity.class));
-                return true;
-            } else if (itemId == R.id.nav_profile) {
-                startActivity(new Intent(InventoryActivity.this, ProfileActivity.class));
-                return true;
-            }
-
+            if (itemId == R.id.nav_home) { startActivity(new Intent(this, HomeActivity.class)); return true; }
+            if (itemId == R.id.nav_inventory) return true;
+            if (itemId == R.id.nav_notification) { startActivity(new Intent(this, NotificationActivity.class)); return true; }
+            if (itemId == R.id.nav_profile) { startActivity(new Intent(this, ProfileActivity.class)); return true; }
             return false;
         });
     }
 
+    private void setupSwipeActions() {
+        ItemTouchHelper.SimpleCallback callback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
+            private final ColorDrawable background = new ColorDrawable(Color.parseColor("#D32F2F")); // Red for delete
+            private final Drawable deleteIcon = ContextCompat.getDrawable(InventoryActivity.this, android.R.drawable.ic_menu_delete);
+
+            @Override
+            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) { return false; }
+
+            @Override
+            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
+                int position = viewHolder.getAdapterPosition();
+                InventoryItem item = adapter.getItemAt(position);
+                swipeDelete(item, position);
+            }
+
+            @Override
+            public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
+                View itemView = viewHolder.itemView;
+                int iconMargin = (itemView.getHeight() - deleteIcon.getIntrinsicHeight()) / 2;
+                int iconTop = itemView.getTop() + (itemView.getHeight() - deleteIcon.getIntrinsicHeight()) / 2;
+                int iconBottom = iconTop + deleteIcon.getIntrinsicHeight();
+
+                if (dX > 0) { // Right swipe
+                    background.setBounds(itemView.getLeft(), itemView.getTop(), itemView.getLeft() + ((int) dX), itemView.getBottom());
+                    background.draw(c);
+                    int iconLeft = itemView.getLeft() + iconMargin;
+                    int iconRight = iconLeft + deleteIcon.getIntrinsicWidth();
+                    deleteIcon.setBounds(iconLeft, iconTop, iconRight, iconBottom);
+                    deleteIcon.draw(c);
+                } else if (dX < 0) { // Left swipe
+                    background.setBounds(itemView.getRight() + ((int) dX), itemView.getTop(), itemView.getRight(), itemView.getBottom());
+                    background.draw(c);
+                    int iconLeft = itemView.getRight() - iconMargin - deleteIcon.getIntrinsicWidth();
+                    int iconRight = itemView.getRight() - iconMargin;
+                    deleteIcon.setBounds(iconLeft, iconTop, iconRight, iconBottom);
+                    deleteIcon.draw(c);
+                }
+                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
+            }
+        };
+        new ItemTouchHelper(callback).attachToRecyclerView(recyclerView);
+    }
+
+    private void swipeDelete(InventoryItem item, int position) {
+        String url = "http://10.0.2.2/api/delete_items.php";
+
+        // Remove from UI immediately for better feel
+        adapter.removeItem(position);
+
+        StringRequest request = new StringRequest(Request.Method.POST, url,
+                response -> {
+                    Toast.makeText(this, "Item deleted permanently", Toast.LENGTH_SHORT).show();
+                },
+                error -> {
+                    // If server fails, we might want to refresh to bring it back
+                    loadItems(); 
+                    Toast.makeText(this, "Failed to delete from server", Toast.LENGTH_SHORT).show();
+                }
+        ) {
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> params = new HashMap<>();
+                params.put("id", String.valueOf(item.getId()));
+                return params;
+            }
+        };
+        Volley.newRequestQueue(this).add(request);
+    }
+
+    private void showChooseMethodSheet() {
+        ChooseAddMethodBottomSheet chooseSheet = new ChooseAddMethodBottomSheet();
+        chooseSheet.setOnMethodSelectedListener(new ChooseAddMethodBottomSheet.OnMethodSelectedListener() {
+            @Override public void onManualEntry() {
+                AddItemBottomSheet sheet = new AddItemBottomSheet();
+                sheet.setOnItemSavedListener(() -> loadItems());
+                sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
+            }
+            @Override public void onBarcodeScanner() {
+                BarcodeScannerBottomSheet sheet = new BarcodeScannerBottomSheet();
+                sheet.setOnItemSavedListener(() -> loadItems());
+                sheet.show(getSupportFragmentManager(), "BarcodeScannerBottomSheet");
+            }
+        });
+        chooseSheet.show(getSupportFragmentManager(), "ChooseAddMethodBottomSheet");
+    }
+
     private void showDeleteConfirmation(InventoryItem item) {
-        DeleteConfirmationBottomSheet sheet = new DeleteConfirmationBottomSheet(
-                item.getName(),
-                () -> deleteItem(item.getId())
-        );
+        DeleteConfirmationBottomSheet sheet = new DeleteConfirmationBottomSheet(item.getName(), () -> deleteItem(item.getId()));
         sheet.show(getSupportFragmentManager(), "DeleteConfirmationBottomSheet");
     }
 
     private void loadItems() {
         String url = "http://10.0.2.2/api/get_item.php?user_id=" + userId;
-
-        JsonArrayRequest request = new JsonArrayRequest(
-                Request.Method.GET,
-                url,
-                null,
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
                     itemList.clear();
-
                     try {
                         for (int i = 0; i < response.length(); i++) {
                             JSONObject obj = response.getJSONObject(i);
-                            itemList.add(new InventoryItem(
-                                    obj.getInt("id"),
-                                    obj.getString("name"),
-                                    obj.getString("food_type"),
-                                    obj.getString("expiry_date"),
-                                    obj.optString("image_path", "")
-                            ));
+                            itemList.add(new InventoryItem(obj.getInt("id"), obj.getString("name"), obj.getString("food_type"), obj.getString("expiry_date"), obj.optString("image_path", "")));
                         }
-
-                        Collections.sort(itemList, (o1, o2) -> Integer.compare(o1.getDaysLeft(), o2.getDaysLeft()));
-
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-
+                        itemList.sort((o1, o2) -> Integer.compare(o1.getDaysLeft(), o2.getDaysLeft()));
+                    } catch (Exception e) { e.printStackTrace(); }
                     adapter.updateList(itemList);
-                    
-                    // 🔥 Handle search from notification
-                    String query = getIntent().getStringExtra("search_query");
-                    if (query != null) {
-                        etSearch.setText(query);
-                        adapter.filter(query);
-                        getIntent().removeExtra("search_query"); // Clear it so it doesn't search again on rotate
-                    } else {
-                        adapter.filter(etSearch.getText().toString());
-                    }
                 },
-                error ->
-                        Toast.makeText(this, "Failed to load items", Toast.LENGTH_SHORT).show()
+                error -> Toast.makeText(this, "Failed to load items", Toast.LENGTH_SHORT).show()
         );
-
         Volley.newRequestQueue(this).add(request);
     }
 
     public void deleteItem(int itemId) {
         String url = "http://10.0.2.2/api/delete_items.php";
-
-        StringRequest request = new StringRequest(
-                Request.Method.POST,
-                url,
-                response -> {
-                    Toast.makeText(this, "Item deleted", Toast.LENGTH_SHORT).show();
-                    loadItems();
-                },
-                error ->
-                        Toast.makeText(this, "Failed to delete", Toast.LENGTH_SHORT).show()
+        StringRequest request = new StringRequest(Request.Method.POST, url,
+                response -> loadItems(),
+                error -> Toast.makeText(this, "Failed to delete", Toast.LENGTH_SHORT).show()
         ) {
-            @Override
-            protected Map<String, String> getParams() {
+            @Override protected Map<String, String> getParams() {
                 Map<String, String> params = new HashMap<>();
                 params.put("id", String.valueOf(itemId));
                 return params;
             }
         };
-
         Volley.newRequestQueue(this).add(request);
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        loadItems();
-        BadgeHelper.updateNotificationBadge(this, bottomNavigationView);
-    }
+    @Override protected void onResume() { super.onResume(); loadItems(); BadgeHelper.updateNotificationBadge(this, bottomNavigationView); }
 }

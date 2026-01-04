@@ -22,12 +22,13 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
     List<InventoryItem> originalList;
     List<InventoryItem> filteredList;
 
-    // CHANGE THIS TO YOUR SERVER BASE URL
     private static final String IMAGE_BASE_URL = "http://10.0.2.2/uploads/";
 
     public interface OnItemActionListener {
         void onEdit(InventoryItem item);
         void onDelete(InventoryItem item);
+        void onConsumed(InventoryItem item, int position);
+        void onWaste(InventoryItem item, int position);
     }
 
     private OnItemActionListener listener;
@@ -46,6 +47,17 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
         this.originalList = newList;
         this.filteredList = new ArrayList<>(newList);
         notifyDataSetChanged();
+    }
+
+    public InventoryItem getItemAt(int position) {
+        return filteredList.get(position);
+    }
+
+    public void removeItem(int position) {
+        InventoryItem item = filteredList.get(position);
+        originalList.remove(item);
+        filteredList.remove(position);
+        notifyItemRemoved(position);
     }
 
     public void filter(String query) {
@@ -79,6 +91,25 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
         h.type.setText("Type: " + item.getType());
         h.expiry.setText("Expiry: " + item.getExpiry());
 
+        // 🏷️ Badge Logic
+        int days = item.getDaysLeft();
+        if (days < 0) {
+            h.badge.setText("Expired");
+            h.badge.setBackgroundResource(R.drawable.badge_red);
+        } else if (days == 0) {
+            h.badge.setText("Expires Today");
+            h.badge.setBackgroundResource(R.drawable.badge_orange);
+        } else if (days <= 3) {
+            h.badge.setText(days + " Days Left");
+            h.badge.setBackgroundResource(R.drawable.badge_orange);
+        } else if (days <= 7) {
+            h.badge.setText(days + " Days Left");
+            h.badge.setBackgroundResource(R.drawable.badge_yellow);
+        } else {
+            h.badge.setText(days + " Days Left");
+            h.badge.setBackgroundResource(R.drawable.bg_days_green);
+        }
+
         // 🖼️ LOAD IMAGE
         if (item.getImage() != null && !item.getImage().isEmpty()) {
             Glide.with(context)
@@ -105,7 +136,7 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView name, type, expiry;
+        TextView name, type, expiry, badge;
         ImageView image;
         Button btnEdit, btnDelete;
 
@@ -114,6 +145,7 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
             name = v.findViewById(R.id.tvName);
             type = v.findViewById(R.id.tvType);
             expiry = v.findViewById(R.id.tvExpiry);
+            badge = v.findViewById(R.id.tvDaysLeftBadge);
             image = v.findViewById(R.id.ivItemImage);
             btnEdit = v.findViewById(R.id.btnEdit);
             btnDelete = v.findViewById(R.id.btnDelete);

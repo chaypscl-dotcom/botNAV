@@ -125,12 +125,30 @@ public class HomeActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.fab_add).setOnClickListener(v -> {
-            AddItemBottomSheet sheet = new AddItemBottomSheet();
-            sheet.setOnItemSavedListener(this::loadData);
-            sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
+            showChooseMethodSheet();
         });
 
         loadData();
+    }
+
+    private void showChooseMethodSheet() {
+        ChooseAddMethodBottomSheet chooseSheet = new ChooseAddMethodBottomSheet();
+        chooseSheet.setOnMethodSelectedListener(new ChooseAddMethodBottomSheet.OnMethodSelectedListener() {
+            @Override
+            public void onManualEntry() {
+                AddItemBottomSheet sheet = new AddItemBottomSheet();
+                sheet.setOnItemSavedListener(HomeActivity.this::loadData);
+                sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
+            }
+
+            @Override
+            public void onBarcodeScanner() {
+                BarcodeScannerBottomSheet sheet = new BarcodeScannerBottomSheet();
+                sheet.setOnItemSavedListener(HomeActivity.this::loadData);
+                sheet.show(getSupportFragmentManager(), "BarcodeScannerBottomSheet");
+            }
+        });
+        chooseSheet.show(getSupportFragmentManager(), "ChooseAddMethodBottomSheet");
     }
 
     private void checkNotificationPermission() {

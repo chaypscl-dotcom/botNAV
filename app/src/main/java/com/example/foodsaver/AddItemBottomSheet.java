@@ -1,6 +1,7 @@
 package com.example.foodsaver;
 
 import android.app.DatePickerDialog;
+import android.app.Dialog;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -21,6 +22,8 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import com.bumptech.glide.Glide;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.io.ByteArrayOutputStream;
@@ -35,14 +38,16 @@ public class AddItemBottomSheet extends BottomSheetDialogFragment {
     private Spinner foodType;
     private ImageView ivPreview;
     private Button btnUpload, btnAdd, btnCancel;
-    private TextView textView44;
+    private TextView textView44, tvQuantity;
+    private ImageButton btnMinus, btnPlus;
+    private View llQuantity;
 
     private String encodedImage = ""; 
     private int userId;
     private boolean isEdit = false;
     private int itemId = -1;
+    private int quantity = 1;
 
-    // 🔥 Added Listener to refresh Activity
     public interface OnItemSavedListener {
         void onItemSaved();
     }
@@ -82,6 +87,21 @@ public class AddItemBottomSheet extends BottomSheetDialogFragment {
         return sheet;
     }
 
+    @NonNull
+    @Override
+    public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
+        BottomSheetDialog dialog = (BottomSheetDialog) super.onCreateDialog(savedInstanceState);
+        dialog.setOnShowListener(dialogInterface -> {
+            BottomSheetDialog d = (BottomSheetDialog) dialogInterface;
+            View bottomSheet = d.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (bottomSheet != null) {
+                BottomSheetBehavior.from(bottomSheet).setState(BottomSheetBehavior.STATE_EXPANDED);
+                BottomSheetBehavior.from(bottomSheet).setSkipCollapsed(true);
+            }
+        });
+        return dialog;
+    }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -90,6 +110,7 @@ public class AddItemBottomSheet extends BottomSheetDialogFragment {
         loadUser();
         setupSpinner();
         setupDatePicker();
+        setupQuantityStepper();
         setupButtons();
         handleEditMode();
         return view;
@@ -104,6 +125,10 @@ public class AddItemBottomSheet extends BottomSheetDialogFragment {
         btnAdd = view.findViewById(R.id.btnAdd);
         btnCancel = view.findViewById(R.id.btnCancel);
         textView44 = view.findViewById(R.id.textView44);
+        tvQuantity = view.findViewById(R.id.tvQuantity);
+        btnMinus = view.findViewById(R.id.btnMinus);
+        btnPlus = view.findViewById(R.id.btnPlus);
+        llQuantity = view.findViewById(R.id.llQuantity);
     }
 
     private void loadUser() {
@@ -135,6 +160,7 @@ public class AddItemBottomSheet extends BottomSheetDialogFragment {
         
         textView44.setText("Update Item");
         btnAdd.setText("Update Item");
+        if (llQuantity != null) llQuantity.setVisibility(View.GONE); 
     }
 
     private void setupSpinner() {
@@ -155,6 +181,20 @@ public class AddItemBottomSheet extends BottomSheetDialogFragment {
             new DatePickerDialog(requireContext(), (view, year, month, day) ->
                     expiryDate.setText(year + "-" + String.format("%02d", (month + 1)) + "-" + String.format("%02d", day)),
                     cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show();
+        });
+    }
+
+    private void setupQuantityStepper() {
+        if (btnMinus == null || btnPlus == null || tvQuantity == null) return;
+        btnMinus.setOnClickListener(v -> {
+            if (quantity > 1) {
+                quantity--;
+                tvQuantity.setText(String.valueOf(quantity));
+            }
+        });
+        btnPlus.setOnClickListener(v -> {
+            quantity++;
+            tvQuantity.setText(String.valueOf(quantity));
         });
     }
 
@@ -193,7 +233,7 @@ public class AddItemBottomSheet extends BottomSheetDialogFragment {
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Toast.makeText(requireContext(), isEdit ? "Item updated" : "Item added", Toast.LENGTH_LONG).show();
-                    if (listener != null) listener.onItemSaved(); // 🔥 Notify Activity
+                    if (listener != null) listener.onItemSaved(); 
                     dismiss();
                 },
                 error -> Toast.makeText(requireContext(), "Error: " + error.getMessage(), Toast.LENGTH_LONG).show()
@@ -206,6 +246,9 @@ public class AddItemBottomSheet extends BottomSheetDialogFragment {
                 params.put("type", type);
                 params.put("expiry", expiry);
                 params.put("image", encodedImage); 
+                if (!isEdit) {
+                    params.put("quantity", String.valueOf(quantity)); 
+                }
 
                 if (isEdit) {
                     params.put("item_id", String.valueOf(itemId)); 
