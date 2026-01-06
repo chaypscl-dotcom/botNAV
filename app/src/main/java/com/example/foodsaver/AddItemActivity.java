@@ -37,7 +37,7 @@ public class AddItemActivity extends AppCompatActivity {
 
     // API
     private static final String ADD_ITEM_URL =
-            "http://10.0.2.2/api/add_item.php"; // emulator
+            "http://foodsaver.atwebpages.com/add_item.php"; // emulator
 
     // Image picker
     private final ActivityResultLauncher<String> imagePicker =

@@ -54,7 +54,6 @@ public class RegisterActivity extends AppCompatActivity {
         String pw = password.getText().toString().trim();
         String cpw = confirmPassword.getText().toString().trim();
 
-        // VALIDATION
         if (fn.isEmpty() || em.isEmpty() || pw.isEmpty() || cpw.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
             return;
@@ -65,52 +64,42 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // CHECK INTERNET
-        ConnectivityManager cm =
-                (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
         if (activeNetwork == null || !activeNetwork.isConnected()) {
             Toast.makeText(this, "No internet connection", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        String url = "http://10.0.2.2/api/register.php";
+        // Use the centralized BASE_URL
+        String url = ApiConfig.BASE_URL + "register.php";
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     try {
                         JSONObject json = new JSONObject(response);
-
                         if (json.getBoolean("success")) {
-
-                            Toast.makeText(RegisterActivity.this,
-                                    "Account created! Please login.",
-                                    Toast.LENGTH_LONG).show();
-
-                            // GO BACK TO LOGIN (MainActivity)
+                            Toast.makeText(RegisterActivity.this, "Account created! Please login.", Toast.LENGTH_LONG).show();
                             Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
                             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
                             startActivity(intent);
                             finish();
-
                         } else {
-                            Toast.makeText(RegisterActivity.this,
-                                    json.getString("message"),
-                                    Toast.LENGTH_SHORT).show();
+                            Toast.makeText(RegisterActivity.this, json.getString("message"), Toast.LENGTH_SHORT).show();
                         }
-
                     } catch (JSONException e) {
                         Log.e("RegisterActivity", "JSON error: " + e.getMessage());
-                        Toast.makeText(RegisterActivity.this,
-                                "Invalid server response",
-                                Toast.LENGTH_SHORT).show();
+                        // If it's a security block, the response might be HTML.
+                        if (response.contains("<html>")) {
+                            Toast.makeText(RegisterActivity.this, "Hosting security block. Please use a different host like 000webhost or bypass InfinityFree security.", Toast.LENGTH_LONG).show();
+                        } else {
+                            Toast.makeText(RegisterActivity.this, "Invalid server response", Toast.LENGTH_SHORT).show();
+                        }
                     }
                 },
                 error -> {
-                    Log.e("RegisterActivity", "Volley error", error);
-                    Toast.makeText(RegisterActivity.this,
-                            "Network error. Please try again.",
-                            Toast.LENGTH_SHORT).show();
+                    Log.e("RegisterActivity", "Volley error: " + error.toString());
+                    Toast.makeText(RegisterActivity.this, "Network error. Check server logs.", Toast.LENGTH_SHORT).show();
                 }
         ) {
             @Override
@@ -124,7 +113,7 @@ public class RegisterActivity extends AppCompatActivity {
         };
 
         request.setRetryPolicy(new DefaultRetryPolicy(
-                10000,
+                15000,
                 DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
                 DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
         ));

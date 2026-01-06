@@ -1,12 +1,9 @@
 package com.example.foodsaver;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.MenuItem;
 import android.widget.LinearLayout;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -24,28 +21,26 @@ public class ProfileActivity extends AppCompatActivity {
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_profile);
 
-        bottomNavigationView.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
-            @Override
-            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-                int itemId = item.getItemId();
-                if (itemId == R.id.nav_home) {
-                    Intent intent = new Intent(ProfileActivity.this, HomeActivity.class);
-                    startActivity(intent);
-                    return true;
-                } else if (itemId == R.id.nav_inventory) {
-                    Intent intent = new Intent(ProfileActivity.this, InventoryActivity.class);
-                    startActivity(intent);
-                    return true;
-                } else if (itemId == R.id.nav_notification) {
-                    Intent intent = new Intent(ProfileActivity.this, NotificationActivity.class);
-                    startActivity(intent);
-                    return true;
-                } else if (itemId == R.id.nav_profile) {
-                    // Already on profile screen
-                    return true;
-                }
-                return false;
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_profile) return true;
+
+            Intent intent = null;
+            if (itemId == R.id.nav_home) {
+                intent = new Intent(this, HomeActivity.class);
+            } else if (itemId == R.id.nav_inventory) {
+                intent = new Intent(this, InventoryActivity.class);
+            } else if (itemId == R.id.nav_notification) {
+                intent = new Intent(this, NotificationActivity.class);
             }
+
+            if (intent != null) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                startActivity(intent);
+                overridePendingTransition(0, 0);
+                return true;
+            }
+            return false;
         });
 
         FloatingActionButton fab = findViewById(R.id.fab_add);

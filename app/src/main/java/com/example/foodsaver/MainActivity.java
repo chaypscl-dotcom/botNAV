@@ -113,7 +113,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void sendResetLink(String email, AlertDialog dialog) {
-        String url = "http://10.0.2.2/api/forgot_password.php";
+        String url = ApiConfig.BASE_URL + "forgot_password.php";
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
@@ -153,7 +153,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        String url = "http://10.0.2.2/api/login.php";
+        String url = ApiConfig.BASE_URL + "login.php";
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {

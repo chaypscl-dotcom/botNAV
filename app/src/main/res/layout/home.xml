@@ -10,7 +10,6 @@
     android:clipToPadding="false">
 
     <!-- GREEN HEADER -->
-
     <View
         android:id="@+id/view"
         android:layout_width="0dp"
@@ -43,8 +42,6 @@
         app:layout_constraintBottom_toBottomOf="@id/imageView4"
         app:layout_constraintStart_toEndOf="@id/imageView4"/>
 
-    <!-- ALLOW NOTIFICATION BUTTON -->
-
     <TextView
         android:id="@+id/textView6"
         android:layout_width="wrap_content"
@@ -54,7 +51,6 @@
         android:text="Hello, what are we saving today?"
         android:textColor="@color/white"
         android:fontFamily="@font/bricolage_grotesque"
-
         app:layout_constraintStart_toStartOf="@id/imageView4"
         app:layout_constraintTop_toBottomOf="@id/imageView4" />
 
@@ -104,15 +100,31 @@
         app:layout_constraintTop_toBottomOf="@id/tvExpiringSoon"
         app:layout_constraintVertical_bias="0.1">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerExpiring"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:fadeScrollbars="true"
-            android:padding="12dp"
-            android:scrollbars="vertical"
-            tools:listitem="@layout/item_expiring" />
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerExpiring"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fadeScrollbars="true"
+                android:padding="12dp"
+                android:scrollbars="vertical"
+                tools:listitem="@layout/item_expiring" />
+
+            <TextView
+                android:id="@+id/tvNoItems"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="No Items Available"
+                android:textColor="#999999"
+                android:textSize="16sp"
+                android:fontFamily="@font/bricolage_grotesque"
+                android:visibility="gone" />
+        </FrameLayout>
     </com.google.android.material.card.MaterialCardView>
 
     <!-- FOOD DISTRIBUTION CONTAINER -->
@@ -143,7 +155,6 @@
                 android:textColor="#44B14C"
                 android:textSize="18sp"
                 android:fontFamily="@font/bricolage_grotesque"
-
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -229,6 +240,8 @@
         android:id="@+id/coordinatorLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -238,6 +251,7 @@
             style="@style/BottomAppBar.Rounded"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
             android:backgroundTint="#44B14C"
             app:fabCradleMargin="10dp"
             app:fabCradleRoundedCornerRadius="20dp"

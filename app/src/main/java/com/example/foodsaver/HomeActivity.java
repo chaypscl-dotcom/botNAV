@@ -47,7 +47,7 @@ import java.util.List;
 public class HomeActivity extends AppCompatActivity {
 
     ExpiringAdapter adapter;
-    TextView tvTotalItems, tvExpiredItems, view6, textView6, tvExpiringSoon;
+    TextView tvTotalItems, tvExpiredItems, view6, textView6, tvExpiringSoon, tvNoItems;
     Button btnAllowNotifications;
     int userId;
     BottomNavigationView bottomNavigationView;
@@ -86,6 +86,7 @@ public class HomeActivity extends AppCompatActivity {
         view6 = findViewById(R.id.view6);
         textView6 = findViewById(R.id.textView6);
         tvExpiringSoon = findViewById(R.id.tvExpiringSoon);
+        tvNoItems = findViewById(R.id.tvNoItems);
         pieChart = findViewById(R.id.pieChartDistribution);
         legendContainer = findViewById(R.id.legendContainer);
         btnAllowNotifications = findViewById(R.id.btnAllowNotifications);
@@ -106,49 +107,32 @@ public class HomeActivity extends AppCompatActivity {
 
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_home);
-        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
+        
+        bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_home) return true;
+            
+            Intent intent = null;
             if (itemId == R.id.nav_inventory) {
-                startActivity(new Intent(this, InventoryActivity.class));
-                return true;
+                intent = new Intent(this, InventoryActivity.class);
+            } else if (itemId == R.id.nav_notification) {
+                intent = new Intent(this, NotificationActivity.class);
+            } else if (itemId == R.id.nav_profile) {
+                intent = new Intent(this, ProfileActivity.class);
             }
-            if (itemId == R.id.nav_notification) {
-                startActivity(new Intent(this, NotificationActivity.class));
-                return true;
-            }
-            if (itemId == R.id.nav_profile) {
-                startActivity(new Intent(this, ProfileActivity.class));
+            
+            if (intent != null) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                startActivity(intent);
+                overridePendingTransition(0, 0);
                 return true;
             }
             return false;
         });
 
-        findViewById(R.id.fab_add).setOnClickListener(v -> {
-            showChooseMethodSheet();
-        });
+        findViewById(R.id.fab_add).setOnClickListener(v -> AddItemHelper.openAddItem(this));
 
         loadData();
-    }
-
-    private void showChooseMethodSheet() {
-        ChooseAddMethodBottomSheet chooseSheet = new ChooseAddMethodBottomSheet();
-        chooseSheet.setOnMethodSelectedListener(new ChooseAddMethodBottomSheet.OnMethodSelectedListener() {
-            @Override
-            public void onManualEntry() {
-                AddItemBottomSheet sheet = new AddItemBottomSheet();
-                sheet.setOnItemSavedListener(HomeActivity.this::loadData);
-                sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
-            }
-
-            @Override
-            public void onBarcodeScanner() {
-                BarcodeScannerBottomSheet sheet = new BarcodeScannerBottomSheet();
-                sheet.setOnItemSavedListener(HomeActivity.this::loadData);
-                sheet.show(getSupportFragmentManager(), "BarcodeScannerBottomSheet");
-            }
-        });
-        chooseSheet.show(getSupportFragmentManager(), "ChooseAddMethodBottomSheet");
     }
 
     private void checkNotificationPermission() {
@@ -180,7 +164,7 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void loadExpiringItems() {
-        String url = "http://10.0.2.2/api/get_expiring_items.php?user_id=" + userId;
+        String url = ApiConfig.BASE_URL + "get_expiring_items.php?user_id=" + userId;
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
                     List<ItemEntity> list = new ArrayList<>();
@@ -193,19 +177,27 @@ public class HomeActivity extends AppCompatActivity {
                     }
                     adapter.setItems(list);
                     updateExpiringTitle();
+                    updateNoItemsText();
                 },
                 error -> {
                     expiringCount = 0;
-                    adapter.setItems(new ArrayList<>()); // 🔥 Clear list on error
+                    adapter.setItems(new ArrayList<>()); 
                     updateExpiringTitle();
+                    updateNoItemsText();
                 }
         );
-        request.setShouldCache(false); // 🔥 Disable caching
+        request.setShouldCache(false); 
         Volley.newRequestQueue(this).add(request);
     }
 
+    private void updateNoItemsText() {
+        if (tvNoItems != null) {
+            tvNoItems.setVisibility(expiringCount == 0 ? View.VISIBLE : View.GONE);
+        }
+    }
+
     private void loadItemCounts() {
-        String url = "http://10.0.2.2/api/get_item_counts.php?user_id=" + userId;
+        String url = ApiConfig.BASE_URL + "get_item_counts.php?user_id=" + userId;
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
                     try {
@@ -224,7 +216,7 @@ public class HomeActivity extends AppCompatActivity {
                     updateExpiringTitle();
                 }
         );
-        request.setShouldCache(false); // 🔥 Disable caching
+        request.setShouldCache(false); 
         Volley.newRequestQueue(this).add(request);
     }
 
@@ -240,7 +232,7 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void loadFoodDistribution() {
-        String url = "http://10.0.2.2/api/get_item.php?user_id=" + userId;
+        String url = ApiConfig.BASE_URL + "get_item.php?user_id=" + userId;
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
                     Map<String, Integer> typeCounts = new HashMap<>();
@@ -272,7 +264,7 @@ public class HomeActivity extends AppCompatActivity {
                     if (pieChart != null) pieChart.setEntries(new ArrayList<>());
                 }
         );
-        request.setShouldCache(false); // 🔥 Disable caching
+        request.setShouldCache(false); 
         Volley.newRequestQueue(this).add(request);
     }
 
@@ -314,5 +306,11 @@ public class HomeActivity extends AppCompatActivity {
         super.onResume();
         loadData();
         checkNotificationPermission();
+    }
+    
+    @Override
+    protected void onPause() {
+        super.onPause();
+        overridePendingTransition(0, 0);
     }
 }

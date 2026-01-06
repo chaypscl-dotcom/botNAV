@@ -10,6 +10,7 @@
     android:clipToPadding="false"
     tools:context=".NotificationActivity">
 
+    <!-- RESTORED HEADER -->
     <TextView
         android:id="@+id/textView27"
         android:layout_width="wrap_content"
@@ -45,19 +46,37 @@
         app:layout_constraintStart_toStartOf="@+id/textView27"
         app:layout_constraintTop_toBottomOf="@+id/textView27" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerNotifications"
+    <!-- CONTENT AREA WITH EMPTY STATE -->
+    <FrameLayout
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:padding="12dp"
-        android:scrollbars="vertical"
-        android:fadeScrollbars="true"
         app:layout_constraintTop_toBottomOf="@id/textView34"
         app:layout_constraintBottom_toTopOf="@id/coordinatorLayout"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        tools:listitem="@layout/item_notification"/>
+        app:layout_constraintEnd_toEndOf="parent">
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="true"
+            tools:listitem="@layout/item_notification"/>
+
+        <TextView
+            android:id="@+id/tvNoNotifications"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="No Notifications Yet"
+            android:textColor="#999999"
+            android:textSize="18sp"
+            android:fontFamily="@font/bricolage_grotesque"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- RESTORED OLD BOTTOM BAR STYLE -->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/coordinatorLayout"
         android:layout_width="match_parent"
@@ -65,8 +84,8 @@
         android:clipChildren="false"
         android:clipToPadding="false"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <com.google.android.material.bottomappbar.BottomAppBar
             android:id="@+id/bottom_app_bar"

@@ -22,7 +22,7 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
     List<InventoryItem> originalList;
     List<InventoryItem> filteredList;
 
-    private static final String IMAGE_BASE_URL = "http://10.0.2.2/uploads/";
+    private static final String IMAGE_BASE_URL = "http://foodsaver.atwebpages.com/uploads/";
 
     public interface OnItemActionListener {
         void onEdit(InventoryItem item);
@@ -110,10 +110,20 @@ public class InventoryAdapter extends RecyclerView.Adapter<InventoryAdapter.View
             h.badge.setBackgroundResource(R.drawable.bg_days_green);
         }
 
-        // 🖼️ LOAD IMAGE
-        if (item.getImage() != null && !item.getImage().isEmpty()) {
+        // 🖼️ SMART IMAGE LOADING
+        String imagePath = item.getImage();
+        if (imagePath != null && !imagePath.isEmpty()) {
+            String finalUrl;
+            // If the path starts with http, it's an external Open Food Facts image
+            if (imagePath.startsWith("http")) {
+                finalUrl = imagePath;
+            } else {
+                // Otherwise, it's a local upload from your server
+                finalUrl = IMAGE_BASE_URL + imagePath;
+            }
+
             Glide.with(context)
-                    .load(IMAGE_BASE_URL + item.getImage())
+                    .load(finalUrl)
                     .placeholder(R.drawable.ic_placeholder)
                     .error(R.drawable.ic_placeholder)
                     .into(h.image);

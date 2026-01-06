@@ -15,6 +15,7 @@ public class NotificationEntity {
     public long timestamp;
     public int daysLeft;
     public boolean isRead;
+    public boolean isCleared;
 
     public NotificationEntity(int userId, String title, String message, long timestamp, int daysLeft) {
         this.userId = userId;
@@ -23,5 +24,6 @@ public class NotificationEntity {
         this.timestamp = timestamp;
         this.daysLeft = daysLeft;
         this.isRead = false;
+        this.isCleared = false;
     }
 }

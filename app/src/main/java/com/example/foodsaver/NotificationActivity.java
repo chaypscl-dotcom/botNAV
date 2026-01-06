@@ -2,10 +2,9 @@ package com.example.foodsaver;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.MenuItem;
+import android.view.View;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -22,8 +21,9 @@ public class NotificationActivity extends AppCompatActivity {
     RecyclerView recyclerView;
     NotificationAdapter adapter;
     NotificationDatabase db;
-    TextView tvClearAll;
+    TextView tvClearAll, tvNoNotifications;
     int userId;
+    BottomNavigationView bottomNavigationView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,9 +32,10 @@ public class NotificationActivity extends AppCompatActivity {
 
         userId = SessionManager.getInstance(this).getUserId();
         recyclerView = findViewById(R.id.recyclerNotifications);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        
+        tvNoNotifications = findViewById(R.id.tvNoNotifications);
         tvClearAll = findViewById(R.id.tvClearAll);
+        
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         db = NotificationDatabase.getInstance(this);
         
         loadNotifications();
@@ -43,21 +44,25 @@ public class NotificationActivity extends AppCompatActivity {
             new ClearNotifBottomSheet(this::clearAllNotifications).show(getSupportFragmentManager(), "ClearNotifBottomSheet");
         });
 
-        BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
+        bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_notification);
         bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.nav_home) {
-                startActivity(new Intent(this, HomeActivity.class));
-                return true;
-            }
-            if (id == R.id.nav_inventory) {
-                startActivity(new Intent(this, InventoryActivity.class));
-                return true;
-            }
             if (id == R.id.nav_notification) return true;
-            if (id == R.id.nav_profile) {
-                startActivity(new Intent(this, ProfileActivity.class));
+
+            Intent intent = null;
+            if (id == R.id.nav_home) {
+                intent = new Intent(this, HomeActivity.class);
+            } else if (id == R.id.nav_inventory) {
+                intent = new Intent(this, InventoryActivity.class);
+            } else if (id == R.id.nav_profile) {
+                intent = new Intent(this, ProfileActivity.class);
+            }
+
+            if (intent != null) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                startActivity(intent);
+                overridePendingTransition(0, 0);
                 return true;
             }
             return false;
@@ -71,22 +76,46 @@ public class NotificationActivity extends AppCompatActivity {
 
     private void loadNotifications() {
         Executors.newSingleThreadExecutor().execute(() -> {
-            db.notificationDao().markAllAsRead(userId); // 🔥 User specific
-            List<NotificationEntity> notifications = db.notificationDao().getAllNotifications(userId); // 🔥 User specific
+            db.notificationDao().markAllAsRead(userId);
+            List<NotificationEntity> notifications = db.notificationDao().getAllNotifications(userId);
             runOnUiThread(() -> {
                 adapter = new NotificationAdapter(notifications);
                 recyclerView.setAdapter(adapter);
+                updateEmptyState(notifications.isEmpty());
             });
         });
     }
 
+    private void updateEmptyState(boolean isEmpty) {
+        if (tvNoNotifications != null) {
+            tvNoNotifications.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        }
+        if (recyclerView != null) {
+            recyclerView.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
+        }
+    }
+
     private void clearAllNotifications() {
         Executors.newSingleThreadExecutor().execute(() -> {
-            db.notificationDao().deleteAll(userId); // 🔥 User specific
+            db.notificationDao().markAllAsCleared(userId);
             runOnUiThread(() -> {
                 adapter = new NotificationAdapter(new ArrayList<>());
                 recyclerView.setAdapter(adapter);
+                updateEmptyState(true);
             });
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadNotifications();
+        BadgeHelper.updateNotificationBadge(this, bottomNavigationView);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        overridePendingTransition(0, 0);
     }
 }

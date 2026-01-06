@@ -49,22 +49,39 @@
             android:elevation="2dp"/>
     </LinearLayout>
 
-    <!-- RECYCLER VIEW -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerInventory"
+    <!-- RECYCLER VIEW CONTAINER -->
+    <FrameLayout
+        android:id="@+id/containerRecycler"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:padding="12dp"
-        android:scrollbars="vertical"
-        android:fadeScrollbars="true"
         app:layout_constraintTop_toBottomOf="@id/searchArea"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/coordinatorLayout"
-        tools:listitem="@layout/item_inventory" />
+        app:layout_constraintBottom_toTopOf="@+id/coordinatorLayout">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerInventory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="true"
+            tools:listitem="@layout/item_inventory" />
+
+        <TextView
+            android:id="@+id/tvNoItemsInventory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="No Items Available"
+            android:textColor="#999999"
+            android:textSize="18sp"
+            android:fontFamily="@font/bricolage_grotesque"
+            android:visibility="gone" />
+    </FrameLayout>
 
 
-    <!-- BOTTOM BAR -->
+    <!-- RESTORED OLD BOTTOM BAR STYLE -->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/coordinatorLayout"
         android:layout_width="match_parent"
@@ -80,6 +97,7 @@
             style="@style/BottomAppBar.Rounded"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
             android:backgroundTint="#44B14C"
             app:fabCradleMargin="10dp"
             app:fabCradleRoundedCornerRadius="20dp"

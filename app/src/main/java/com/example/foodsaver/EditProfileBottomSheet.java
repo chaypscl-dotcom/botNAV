@@ -34,7 +34,7 @@ public class EditProfileBottomSheet extends BottomSheetDialogFragment {
     private Button btnSave, btnCancel;
     private int userId;
 
-    private static final String UPDATE_PROFILE_URL = "http://10.0.2.2/api/update_profile.php";
+    private static final String UPDATE_PROFILE_URL = ApiConfig.BASE_URL + "update_profile.php";
 
     @Nullable
     @Override
@@ -55,8 +55,13 @@ public class EditProfileBottomSheet extends BottomSheetDialogFragment {
     }
 
     private void loadUserData() {
+        // 🔥 Use SessionManager to get the correct User ID
+        SessionManager sessionManager = SessionManager.getInstance(requireContext());
+        userId = sessionManager.getUserId();
+        
+        // Use FoodSaverPrefs only for display names if that's where you store them, 
+        // but it's safer to use the same logic consistently.
         SharedPreferences prefs = requireContext().getSharedPreferences("FoodSaverPrefs", android.content.Context.MODE_PRIVATE);
-        userId = prefs.getInt("user_id", -1);
         etName.setText(prefs.getString("name", ""));
         etEmail.setText(prefs.getString("email", ""));
     }
@@ -64,6 +69,11 @@ public class EditProfileBottomSheet extends BottomSheetDialogFragment {
     private void attemptUpdate() {
         String name = etName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
+
+        if (userId <= 0) {
+            Toast.makeText(requireContext(), "Error: User not logged in correctly", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         if (name.isEmpty() || email.isEmpty()) {
             Toast.makeText(requireContext(), "Please fill in all fields", Toast.LENGTH_SHORT).show();
@@ -91,9 +101,7 @@ public class EditProfileBottomSheet extends BottomSheetDialogFragment {
                         }
                     } catch (JSONException e) {
                         Log.e("EditProfile", "JSON error: " + e.getMessage());
-                        // Show the first 50 chars of the response to help debug
-                        String snippet = response.length() > 50 ? response.substring(0, 50) : response;
-                        Toast.makeText(requireContext(), "Server error: " + snippet, Toast.LENGTH_LONG).show();
+                        Toast.makeText(requireContext(), "Server error. Please check your PHP file.", Toast.LENGTH_LONG).show();
                     }
                 },
                 error -> {

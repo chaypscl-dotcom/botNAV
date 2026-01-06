@@ -80,10 +80,10 @@ public class BarcodeScannerBottomSheet extends BottomSheetDialogFragment {
         this.listener = listener;
     }
 
-    private static final String ADD_ITEM_URL = "http://10.0.2.2/api/add_item.php";
-    private static final String GET_PRODUCT_URL = "http://10.0.2.2/api/get_product_by_barcode.php?barcode=";
-    private static final String OPEN_FOOD_FACTS_URL = "https://world.openfoodfacts.org/api/v0/product/";
-    private static final String IMAGE_BASE_URL = "http://10.0.2.2/uploads/";
+    private static final String ADD_ITEM_URL = ApiConfig.BASE_URL + "add_item.php";
+    private static final String GET_PRODUCT_URL = ApiConfig.BASE_URL + "get_product_by_barcode.php?barcode=";
+    private static final String OPEN_FOOD_FACTS_URL = "http://world.openfoodfacts.org/api/v0/product/";
+    private static final String IMAGE_BASE_URL = ApiConfig.BASE_URL.replace("/api/", "/uploads/"); // Assuming uploads are parallel to api
 
     private final ActivityResultLauncher<String> requestPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
@@ -152,9 +152,7 @@ public class BarcodeScannerBottomSheet extends BottomSheetDialogFragment {
         btnAdd = view.findViewById(R.id.btnAdd);
         btnCancel = view.findViewById(R.id.btnCancel);
         previewView = view.findViewById(R.id.previewView);
-        tvQuantity = view.findViewById(R.id.tvQuantity);
-        btnMinus = view.findViewById(R.id.btnMinus);
-        btnPlus = view.findViewById(R.id.btnPlus);
+
     }
 
     private void startCamera() {
@@ -188,7 +186,7 @@ public class BarcodeScannerBottomSheet extends BottomSheetDialogFragment {
                                         if (rawValue != null) {
                                             requireActivity().runOnUiThread(() -> {
                                                 etBarcode.setText(rawValue);
-                                                isScanning = false; // Pause scanning once found
+                                                isScanning = false; 
                                             });
                                         }
                                     }

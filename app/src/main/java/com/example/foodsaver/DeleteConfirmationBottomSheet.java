@@ -1,5 +1,6 @@
 package com.example.foodsaver;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,6 +17,7 @@ public class DeleteConfirmationBottomSheet extends BottomSheetDialogFragment {
 
     private final String itemName;
     private final OnDeleteConfirmedListener listener;
+    private Runnable cancelListener;
 
     public interface OnDeleteConfirmedListener {
         void onDeleteConfirmed();
@@ -24,6 +26,10 @@ public class DeleteConfirmationBottomSheet extends BottomSheetDialogFragment {
     public DeleteConfirmationBottomSheet(String itemName, OnDeleteConfirmedListener listener) {
         this.itemName = itemName;
         this.listener = listener;
+    }
+
+    public void setCancelListener(Runnable cancelListener) {
+        this.cancelListener = cancelListener;
     }
 
     @Nullable
@@ -37,7 +43,10 @@ public class DeleteConfirmationBottomSheet extends BottomSheetDialogFragment {
 
         tvMessage.setText("Are you sure you want to delete \"" + itemName + "\"?");
 
-        btnCancel.setOnClickListener(v -> dismiss());
+        btnCancel.setOnClickListener(v -> {
+            if (cancelListener != null) cancelListener.run();
+            dismiss();
+        });
         
         btnDelete.setOnClickListener(v -> {
             if (listener != null) {
@@ -47,5 +56,11 @@ public class DeleteConfirmationBottomSheet extends BottomSheetDialogFragment {
         });
 
         return view;
+    }
+
+    @Override
+    public void onCancel(@NonNull DialogInterface dialog) {
+        super.onCancel(dialog);
+        if (cancelListener != null) cancelListener.run();
     }
 }

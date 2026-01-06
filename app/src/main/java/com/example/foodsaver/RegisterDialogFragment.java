@@ -92,7 +92,7 @@ public class RegisterDialogFragment extends DialogFragment {
             return;
         }
 
-        String url = "http://10.0.2.2/api/register.php";
+        String url = ApiConfig.BASE_URL + "register.php";
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {

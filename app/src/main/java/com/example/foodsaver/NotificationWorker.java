@@ -41,7 +41,7 @@ public class NotificationWorker extends Worker {
         if (currentUserId == -1) return Result.success();
 
         try {
-            URL url = new URL("http://10.0.2.2/api/get_expiring_notifications.php?user_id=" + currentUserId);
+            URL url = new URL("http://foodsaver.atwebpages.com/get_expiring_notifications.php?user_id=" + currentUserId);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
 
@@ -53,15 +53,6 @@ public class NotificationWorker extends Worker {
             JSONArray array = new JSONArray(json.toString());
             
             NotificationDatabase db = NotificationDatabase.getInstance(getApplicationContext());
-            Calendar cal = Calendar.getInstance();
-            cal.set(Calendar.HOUR_OF_DAY, 0);
-            cal.set(Calendar.MINUTE, 0);
-            cal.set(Calendar.SECOND, 0);
-            long startOfDay = cal.getTimeInMillis();
-            cal.set(Calendar.HOUR_OF_DAY, 23);
-            cal.set(Calendar.MINUTE, 59);
-            cal.set(Calendar.SECOND, 59);
-            long endOfDay = cal.getTimeInMillis();
 
             List<String> expiringSoonItems = new ArrayList<>();
             List<String> expiredItems = new ArrayList<>();
@@ -89,7 +80,8 @@ public class NotificationWorker extends Worker {
                 }
 
                 if (!individualTitle.isEmpty()) {
-                    int count = db.notificationDao().checkExists(currentUserId, individualTitle, individualMessage, startOfDay, endOfDay);
+                    // Check if this specific notification was EVER sent (even if cleared)
+                    int count = db.notificationDao().checkEverExists(currentUserId, individualTitle, individualMessage);
                     if (count == 0) {
                         showIndividualNotification(individualTitle, individualMessage, itemName);
                         db.notificationDao().insert(new NotificationEntity(currentUserId, individualTitle, individualMessage, System.currentTimeMillis(), daysLeft));
@@ -110,10 +102,12 @@ public class NotificationWorker extends Worker {
                     smartMessage.append("Try making a ").append(suggestion).append(" today.");
                 }
 
-                int smartCount = db.notificationDao().checkExists(currentUserId, smartTitle, smartMessage.toString(), startOfDay, endOfDay);
+                String finalSmartMsg = smartMessage.toString();
+                // Check if this smart digest was EVER sent
+                int smartCount = db.notificationDao().checkEverExists(currentUserId, smartTitle, finalSmartMsg);
                 if (smartCount == 0) {
-                    showSmartNotification(smartTitle, smartMessage.toString());
-                    db.notificationDao().insert(new NotificationEntity(currentUserId, smartTitle, smartMessage.toString(), System.currentTimeMillis(), 0));
+                    showSmartNotification(smartTitle, finalSmartMsg);
+                    db.notificationDao().insert(new NotificationEntity(currentUserId, smartTitle, finalSmartMsg, System.currentTimeMillis(), 0));
                 }
             }
 

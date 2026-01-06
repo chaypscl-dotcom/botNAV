@@ -4,31 +4,44 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardElevation="4dp"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="6dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp"
     app:cardBackgroundColor="@android:color/white">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp">
+        android:padding="12dp"
+        android:gravity="center_vertical">
 
-        <!-- Small image on the left -->
-        <ImageView
-            android:id="@+id/ivItemImage"
-            android:layout_width="112dp"
-            android:layout_height="121dp"
-            android:contentDescription="Item Image"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_placeholder" />
+        <!-- Pretty Frame for Image -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#F5F5F5"
+            app:strokeColor="#EEEEEE"
+            app:strokeWidth="1dp">
+
+            <ImageView
+                android:id="@+id/ivItemImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Item Image"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_placeholder" />
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Content on the right -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="16dp"
             android:orientation="vertical">
 
             <RelativeLayout
@@ -39,11 +52,14 @@
                     android:id="@+id/tvName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="18sp"
+                    android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textColor="#000"
+                    android:textColor="#333333"
                     android:layout_alignParentStart="true"
-                    android:layout_toStartOf="@+id/tvDaysLeftBadge" />
+                    android:layout_toStartOf="@+id/tvDaysLeftBadge"
+                    android:layout_marginEnd="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"/>
 
                 <TextView
                     android:id="@+id/tvDaysLeftBadge"
@@ -51,7 +67,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:paddingHorizontal="10dp"
-                    android:paddingVertical="2dp"
+                    android:paddingVertical="3dp"
                     android:textSize="10sp"
                     android:textStyle="bold"
                     android:textColor="@android:color/white"
@@ -63,34 +79,51 @@
             <TextView
                 android:id="@+id/tvType"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:textColor="#666666"
+                android:textSize="13sp"
+                android:layout_marginTop="2dp"/>
 
             <TextView
                 android:id="@+id/tvExpiry"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:textColor="#666666"
+                android:textSize="13sp"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:orientation="horizontal"
-                android:layout_marginTop="8dp">
+                android:layout_marginTop="12dp">
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEdit"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="36dp"
                     android:text="Edit"
-                    android:backgroundTint="#44B14C" />
+                    android:textSize="12sp"
+                    android:textColor="#44B14C"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="16dp"
+                    app:backgroundTint="#1A44B14C"
+                    app:cornerRadius="8dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDelete"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="36dp"
                     android:text="Delete"
+                    android:textSize="12sp"
                     android:layout_marginStart="8dp"
-                    android:backgroundTint="#E53935" />
+                    android:backgroundTint="#E53935"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="16dp"
+                    app:cornerRadius="8dp" />
             </LinearLayout>
 
         </LinearLayout>

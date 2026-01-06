@@ -11,6 +11,7 @@ import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -43,6 +44,7 @@ public class InventoryActivity extends AppCompatActivity {
     int userId;
     EditText etSearch;
     BottomNavigationView bottomNavigationView;
+    TextView tvNoItemsInventory;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,6 +63,8 @@ public class InventoryActivity extends AppCompatActivity {
 
         etSearch = findViewById(R.id.etSearch);
         recyclerView = findViewById(R.id.recyclerInventory);
+        tvNoItemsInventory = findViewById(R.id.tvNoItemsInventory);
+        
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new InventoryAdapter(this, itemList);
         recyclerView.setAdapter(adapter);
@@ -92,16 +96,29 @@ public class InventoryActivity extends AppCompatActivity {
         setupSwipeActions();
         loadItems();
 
-        findViewById(R.id.fab_add).setOnClickListener(v -> showChooseMethodSheet());
+        findViewById(R.id.fab_add).setOnClickListener(v -> AddItemHelper.openAddItem(this));
 
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_inventory);
-        bottomNavigationView.setOnItemSelectedListener(item -> {
+        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
             int itemId = item.getItemId();
-            if (itemId == R.id.nav_home) { startActivity(new Intent(this, HomeActivity.class)); return true; }
             if (itemId == R.id.nav_inventory) return true;
-            if (itemId == R.id.nav_notification) { startActivity(new Intent(this, NotificationActivity.class)); return true; }
-            if (itemId == R.id.nav_profile) { startActivity(new Intent(this, ProfileActivity.class)); return true; }
+            
+            Intent intent = null;
+            if (itemId == R.id.nav_home) {
+                intent = new Intent(this, HomeActivity.class);
+            } else if (itemId == R.id.nav_notification) {
+                intent = new Intent(this, NotificationActivity.class);
+            } else if (itemId == R.id.nav_profile) {
+                intent = new Intent(this, ProfileActivity.class);
+            }
+            
+            if (intent != null) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                startActivity(intent);
+                overridePendingTransition(0, 0);
+                return true;
+            }
             return false;
         });
     }
@@ -118,7 +135,14 @@ public class InventoryActivity extends AppCompatActivity {
             public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
                 int position = viewHolder.getAdapterPosition();
                 InventoryItem item = adapter.getItemAt(position);
-                swipeDelete(item, position);
+                
+                DeleteConfirmationBottomSheet sheet = new DeleteConfirmationBottomSheet(item.getName(), () -> {
+                    swipeDelete(item, position);
+                });
+                sheet.setCancelListener(() -> {
+                    adapter.notifyItemChanged(position);
+                });
+                sheet.show(getSupportFragmentManager(), "DeleteConfirmationBottomSheet");
             }
 
             @Override
@@ -150,17 +174,16 @@ public class InventoryActivity extends AppCompatActivity {
     }
 
     private void swipeDelete(InventoryItem item, int position) {
-        String url = "http://10.0.2.2/api/delete_items.php";
+        String url = ApiConfig.BASE_URL + "delete_items.php";
 
-        // Remove from UI immediately for better feel
         adapter.removeItem(position);
+        updateNoItemsText();
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Toast.makeText(this, "Item deleted permanently", Toast.LENGTH_SHORT).show();
                 },
                 error -> {
-                    // If server fails, we might want to refresh to bring it back
                     loadItems(); 
                     Toast.makeText(this, "Failed to delete from server", Toast.LENGTH_SHORT).show();
                 }
@@ -175,30 +198,13 @@ public class InventoryActivity extends AppCompatActivity {
         Volley.newRequestQueue(this).add(request);
     }
 
-    private void showChooseMethodSheet() {
-        ChooseAddMethodBottomSheet chooseSheet = new ChooseAddMethodBottomSheet();
-        chooseSheet.setOnMethodSelectedListener(new ChooseAddMethodBottomSheet.OnMethodSelectedListener() {
-            @Override public void onManualEntry() {
-                AddItemBottomSheet sheet = new AddItemBottomSheet();
-                sheet.setOnItemSavedListener(() -> loadItems());
-                sheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
-            }
-            @Override public void onBarcodeScanner() {
-                BarcodeScannerBottomSheet sheet = new BarcodeScannerBottomSheet();
-                sheet.setOnItemSavedListener(() -> loadItems());
-                sheet.show(getSupportFragmentManager(), "BarcodeScannerBottomSheet");
-            }
-        });
-        chooseSheet.show(getSupportFragmentManager(), "ChooseAddMethodBottomSheet");
-    }
-
     private void showDeleteConfirmation(InventoryItem item) {
         DeleteConfirmationBottomSheet sheet = new DeleteConfirmationBottomSheet(item.getName(), () -> deleteItem(item.getId()));
         sheet.show(getSupportFragmentManager(), "DeleteConfirmationBottomSheet");
     }
 
     private void loadItems() {
-        String url = "http://10.0.2.2/api/get_item.php?user_id=" + userId;
+        String url = ApiConfig.BASE_URL + "get_item.php?user_id=" + userId;
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
                     itemList.clear();
@@ -210,14 +216,24 @@ public class InventoryActivity extends AppCompatActivity {
                         itemList.sort((o1, o2) -> Integer.compare(o1.getDaysLeft(), o2.getDaysLeft()));
                     } catch (Exception e) { e.printStackTrace(); }
                     adapter.updateList(itemList);
+                    updateNoItemsText();
                 },
-                error -> Toast.makeText(this, "Failed to load items", Toast.LENGTH_SHORT).show()
+                error -> {
+                    Toast.makeText(this, "Failed to load items", Toast.LENGTH_SHORT).show();
+                    updateNoItemsText();
+                }
         );
         Volley.newRequestQueue(this).add(request);
     }
 
+    private void updateNoItemsText() {
+        if (tvNoItemsInventory != null) {
+            tvNoItemsInventory.setVisibility(itemList.isEmpty() ? View.VISIBLE : View.GONE);
+        }
+    }
+
     public void deleteItem(int itemId) {
-        String url = "http://10.0.2.2/api/delete_items.php";
+        String url = ApiConfig.BASE_URL + "delete_items.php";
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> loadItems(),
                 error -> Toast.makeText(this, "Failed to delete", Toast.LENGTH_SHORT).show()
@@ -231,5 +247,15 @@ public class InventoryActivity extends AppCompatActivity {
         Volley.newRequestQueue(this).add(request);
     }
 
-    @Override protected void onResume() { super.onResume(); loadItems(); BadgeHelper.updateNotificationBadge(this, bottomNavigationView); }
+    @Override protected void onResume() { 
+        super.onResume(); 
+        loadItems(); 
+        BadgeHelper.updateNotificationBadge(this, bottomNavigationView); 
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        overridePendingTransition(0, 0);
+    }
 }

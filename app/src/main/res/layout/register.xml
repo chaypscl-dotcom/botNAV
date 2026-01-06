@@ -54,6 +54,8 @@
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
             app:boxStrokeColor="#44B14C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
             app:hintEnabled="false">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -62,8 +64,7 @@
                 android:layout_height="wrap_content"
                 android:hint="Full Name"
                 android:inputType="textPersonName"
-                android:padding="12dp"
-                android:background="@android:color/white" />
+                android:padding="12dp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
@@ -85,6 +86,8 @@
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
             app:boxStrokeColor="#44B14C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
             app:hintEnabled="false">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -93,8 +96,7 @@
                 android:layout_height="wrap_content"
                 android:hint="Email"
                 android:inputType="textEmailAddress"
-                android:padding="12dp"
-                android:background="@android:color/white" />
+                android:padding="12dp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
@@ -116,6 +118,8 @@
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
             app:boxStrokeColor="#44B14C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
             app:hintEnabled="false"
             app:passwordToggleEnabled="true">
 
@@ -125,8 +129,7 @@
                 android:layout_height="wrap_content"
                 android:hint="Password"
                 android:inputType="textPassword"
-                android:padding="12dp"
-                android:background="@android:color/white" />
+                android:padding="12dp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
@@ -148,6 +151,8 @@
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
             app:boxStrokeColor="#44B14C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
             app:hintEnabled="false"
             app:passwordToggleEnabled="true">
 
@@ -157,8 +162,7 @@
                 android:layout_height="wrap_content"
                 android:hint="Confirm Password"
                 android:inputType="textPassword"
-                android:padding="12dp"
-                android:background="@android:color/white" />
+                android:padding="12dp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
@@ -169,23 +173,28 @@
 
             <Button
                 android:id="@+id/button15"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="50dp"
                 android:layout_weight="1"
                 android:text="Cancel"
-                android:textColor="#999999" />
+                android:textColor="#999999"
+                app:strokeColor="#999999" />
 
             <Button
                 android:id="@+id/create_account"
                 android:layout_width="0dp"
                 android:layout_height="50dp"
                 android:layout_weight="1.5"
+                android:layout_marginStart="8dp"
                 android:backgroundTint="#44B14C"
                 android:text="Register"
                 android:textAllCaps="false"
                 android:textStyle="bold"
-                app:cornerRadius="12dp" />
+                android:textColor="@android:color/white"
+                app:cornerRadius="12dp"
+                app:strokeColor="#388E3C"
+                app:strokeWidth="1dp" />
         </LinearLayout>
 
     </LinearLayout>

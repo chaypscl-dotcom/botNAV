@@ -34,7 +34,7 @@ public class ChangePasswordBottomSheet extends BottomSheetDialogFragment {
     private Button btnChange, btnCancel;
     private int userId;
 
-    private static final String CHANGE_PASSWORD_URL = "http://10.0.2.2/api/change_password.php";
+    private static final String CHANGE_PASSWORD_URL = "http://foodsaver.atwebpages.com//change_password.php";
 
     @Nullable
     @Override

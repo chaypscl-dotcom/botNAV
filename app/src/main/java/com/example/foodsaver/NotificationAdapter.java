@@ -45,7 +45,10 @@ public class NotificationAdapter
 
         holder.tvTime.setText(time);
 
-        if (n.daysLeft <= 0) {
+        if ("Smart Daily Food Digest".equalsIgnoreCase(n.title)) {
+            holder.tvBadge.setText("Smart Suggestion");
+            holder.tvBadge.setBackgroundResource(R.drawable.bg_days_green);
+        } else if (n.daysLeft <= 0) {
             holder.tvBadge.setText("EXPIRED");
             holder.tvBadge.setBackgroundResource(R.drawable.badge_red);
         } else if (n.daysLeft == 1) {

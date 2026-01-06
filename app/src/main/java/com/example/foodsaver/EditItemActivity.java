@@ -25,7 +25,7 @@ public class EditItemActivity extends AppCompatActivity {
     private int itemId;
     private int userId;
 
-    private static final String UPDATE_URL = "http://10.0.2.2/api/update_item.php";
+    private static final String UPDATE_URL = ApiConfig.BASE_URL + "update_item.php";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

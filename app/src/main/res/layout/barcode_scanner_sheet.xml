@@ -91,56 +91,6 @@
             android:focusable="false"
             app:layout_constraintTop_toBottomOf="@id/foodType" />
 
-        <LinearLayout
-            android:id="@+id/llQuantity"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="8dp"
-            android:background="@drawable/bg_white_rounded_stroke"
-            app:layout_constraintTop_toBottomOf="@id/expiryDate">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Quantity"
-                android:textColor="#333333"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <ImageButton
-                android:id="@+id/btnMinus"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/bg_rounded_gray"
-                android:src="@android:drawable/button_onoff_indicator_off"
-                android:contentDescription="Decrease"
-                app:tint="#44B14C" />
-
-            <TextView
-                android:id="@+id/tvQuantity"
-                android:layout_width="50dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="1"
-                android:textColor="#333333"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <ImageButton
-                android:id="@+id/btnPlus"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="@drawable/bg_rounded_gray"
-                android:src="@android:drawable/ic_input_add"
-                android:contentDescription="Increase"
-                app:tint="#44B14C" />
-
-        </LinearLayout>
-
         <ImageView
             android:id="@+id/ivPreview"
             android:layout_width="match_parent"
@@ -148,7 +98,7 @@
             android:layout_marginTop="12dp"
             android:scaleType="centerCrop"
             android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/llQuantity" />
+            app:layout_constraintTop_toBottomOf="@id/expiryDate" />
 
         <Button
             android:id="@+id/btnUpload"
