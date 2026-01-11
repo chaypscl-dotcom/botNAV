@@ -6,7 +6,7 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-@Database(entities = {NotificationEntity.class}, version = 5) // 🔥 Version bumped to 5
+@Database(entities = {NotificationEntity.class}, version = 6) // Version bumped to 6
 public abstract class NotificationDatabase extends RoomDatabase {
 
     private static NotificationDatabase instance;

@@ -130,7 +130,11 @@ public class HomeActivity extends AppCompatActivity {
             return false;
         });
 
-        findViewById(R.id.fab_add).setOnClickListener(v -> AddItemHelper.openAddItem(this));
+        findViewById(R.id.fab_add).setOnClickListener(v -> {
+            AddItemBottomSheet addItemSheet = new AddItemBottomSheet();
+            addItemSheet.setOnItemSavedListener(() -> loadData());
+            addItemSheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
+        });
 
         loadData();
     }

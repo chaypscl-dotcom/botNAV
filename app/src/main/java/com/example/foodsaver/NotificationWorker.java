@@ -84,7 +84,7 @@ public class NotificationWorker extends Worker {
                     int count = db.notificationDao().checkEverExists(currentUserId, individualTitle, individualMessage);
                     if (count == 0) {
                         showIndividualNotification(individualTitle, individualMessage, itemName);
-                        db.notificationDao().insert(new NotificationEntity(currentUserId, individualTitle, individualMessage, System.currentTimeMillis(), daysLeft));
+                        db.notificationDao().insert(new NotificationEntity(currentUserId, individualTitle, individualMessage, System.currentTimeMillis(), daysLeft, "EXPIRATION"));
                     }
                 }
             }
@@ -107,7 +107,7 @@ public class NotificationWorker extends Worker {
                 int smartCount = db.notificationDao().checkEverExists(currentUserId, smartTitle, finalSmartMsg);
                 if (smartCount == 0) {
                     showSmartNotification(smartTitle, finalSmartMsg);
-                    db.notificationDao().insert(new NotificationEntity(currentUserId, smartTitle, finalSmartMsg, System.currentTimeMillis(), 0));
+                    db.notificationDao().insert(new NotificationEntity(currentUserId, smartTitle, finalSmartMsg, System.currentTimeMillis(), 0, "SMART_DIGEST"));
                 }
             }
 

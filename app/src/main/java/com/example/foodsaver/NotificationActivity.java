@@ -69,9 +69,11 @@ public class NotificationActivity extends AppCompatActivity {
         });
 
         FloatingActionButton fab = findViewById(R.id.fab_add);
-        fab.setOnClickListener(v ->
-                AddItemHelper.openAddItem(this)
-        );
+        fab.setOnClickListener(v -> {
+            AddItemBottomSheet addItemSheet = new AddItemBottomSheet();
+            addItemSheet.setOnItemSavedListener(() -> loadNotifications());
+            addItemSheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
+        });
     }
 
     private void loadNotifications() {

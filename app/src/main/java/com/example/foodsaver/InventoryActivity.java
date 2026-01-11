@@ -96,7 +96,11 @@ public class InventoryActivity extends AppCompatActivity {
         setupSwipeActions();
         loadItems();
 
-        findViewById(R.id.fab_add).setOnClickListener(v -> AddItemHelper.openAddItem(this));
+        findViewById(R.id.fab_add).setOnClickListener(v -> {
+            AddItemBottomSheet addItemSheet = new AddItemBottomSheet();
+            addItemSheet.setOnItemSavedListener(() -> loadItems());
+            addItemSheet.show(getSupportFragmentManager(), "AddItemBottomSheet");
+        });
 
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_inventory);

@@ -147,6 +147,7 @@
             android:layout_weight="1.5"
             android:backgroundTint="#44B14C"
             android:text="Save Changes"
+            android:textColor="@color/white"
             android:textAllCaps="false"
             android:textSize="16sp"
             android:textStyle="bold"

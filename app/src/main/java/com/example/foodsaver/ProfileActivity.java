@@ -1,8 +1,10 @@
 package com.example.foodsaver;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -12,11 +14,15 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 public class ProfileActivity extends AppCompatActivity {
 
     BottomNavigationView bottomNavigationView;
+    TextView tvUserName, tvUserEmail;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.profile);
+
+        tvUserName = findViewById(R.id.tvUserName);
+        tvUserEmail = findViewById(R.id.tvUserEmail);
 
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setSelectedItemId(R.id.nav_profile);
@@ -49,6 +55,16 @@ public class ProfileActivity extends AppCompatActivity {
         );
 
         setupClickListeners();
+        loadProfileData();
+    }
+
+    private void loadProfileData() {
+        SharedPreferences prefs = getSharedPreferences("FoodSaverPrefs", MODE_PRIVATE);
+        String name = prefs.getString("name", "User Name");
+        String email = prefs.getString("email", "user@example.com");
+
+        tvUserName.setText(name);
+        tvUserEmail.setText(email);
     }
 
     private void setupClickListeners() {
@@ -79,6 +95,7 @@ public class ProfileActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        loadProfileData(); // Refresh data when returning to the activity
         BadgeHelper.updateNotificationBadge(this, bottomNavigationView);
     }
 }

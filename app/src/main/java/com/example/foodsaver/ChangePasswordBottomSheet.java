@@ -1,7 +1,6 @@
 package com.example.foodsaver;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
@@ -34,7 +33,7 @@ public class ChangePasswordBottomSheet extends BottomSheetDialogFragment {
     private Button btnChange, btnCancel;
     private int userId;
 
-    private static final String CHANGE_PASSWORD_URL = "http://foodsaver.atwebpages.com//change_password.php";
+    private static final String CHANGE_PASSWORD_URL = ApiConfig.BASE_URL + "change_password.php";
 
     @Nullable
     @Override
@@ -47,8 +46,8 @@ public class ChangePasswordBottomSheet extends BottomSheetDialogFragment {
         btnChange = view.findViewById(R.id.btnChange);
         btnCancel = view.findViewById(R.id.btnCancel);
 
-        SharedPreferences prefs = requireContext().getSharedPreferences("FoodSaverPrefs", android.content.Context.MODE_PRIVATE);
-        userId = prefs.getInt("user_id", -1);
+        // CORRECT: Get user ID from the reliable SessionManager
+        userId = SessionManager.getInstance(requireContext()).getUserId();
 
         btnCancel.setOnClickListener(v -> dismiss());
         btnChange.setOnClickListener(v -> attemptChangePassword());
@@ -61,13 +60,23 @@ public class ChangePasswordBottomSheet extends BottomSheetDialogFragment {
         String newPass = etNewPassword.getText().toString().trim();
         String confirmPass = etConfirmPassword.getText().toString().trim();
 
+        if (userId <= 0) {
+            Toast.makeText(requireContext(), "Error: User not logged in correctly.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         if (currentPass.isEmpty() || newPass.isEmpty() || confirmPass.isEmpty()) {
             Toast.makeText(requireContext(), "Please fill in all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        if (newPass.length() < 6) {
+            Toast.makeText(requireContext(), "New password must be at least 6 characters", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         if (!newPass.equals(confirmPass)) {
-            Toast.makeText(requireContext(), "Passwords do not match", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), "New passwords do not match", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -78,8 +87,13 @@ public class ChangePasswordBottomSheet extends BottomSheetDialogFragment {
             return;
         }
 
+        btnChange.setEnabled(false);
+        btnChange.setText("Updating...");
+
         StringRequest request = new StringRequest(Request.Method.POST, CHANGE_PASSWORD_URL,
                 response -> {
+                    btnChange.setEnabled(true);
+                    btnChange.setText("Update Password");
                     try {
                         JSONObject json = new JSONObject(response);
                         if (json.getBoolean("success")) {
@@ -89,11 +103,13 @@ public class ChangePasswordBottomSheet extends BottomSheetDialogFragment {
                             Toast.makeText(requireContext(), json.getString("message"), Toast.LENGTH_SHORT).show();
                         }
                     } catch (JSONException e) {
-                        Log.e("ChangePassword", "JSON error", e);
+                        Log.e("ChangePassword", "JSON error: " + e.getMessage() + " | Response: " + response);
                         Toast.makeText(requireContext(), "Invalid server response", Toast.LENGTH_SHORT).show();
                     }
                 },
                 error -> {
+                    btnChange.setEnabled(true);
+                    btnChange.setText("Update Password");
                     Log.e("ChangePassword", "Volley error", error);
                     Toast.makeText(requireContext(), "Network error. Please try again.", Toast.LENGTH_SHORT).show();
                 }) {

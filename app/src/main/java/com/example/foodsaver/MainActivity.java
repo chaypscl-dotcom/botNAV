@@ -2,13 +2,17 @@ package com.example.foodsaver;
 
 import android.Manifest;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,6 +22,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.Request;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
@@ -34,6 +39,7 @@ public class MainActivity extends AppCompatActivity {
     EditText emailInput, passwordInput;
     Button loginButton, createAccountButton;
     TextView forgotPasswordText;
+    private static final String TAG = "MainActivity";
 
     private final ActivityResultLauncher<String[]> requestPermissionsLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), permissions -> {
@@ -44,7 +50,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 🔥 AUTO LOGIN CHECK
         if (SessionManager.getInstance(this).isLoggedIn()) {
             startActivity(new Intent(this, HomeActivity.class));
             finish();
@@ -62,75 +67,79 @@ public class MainActivity extends AppCompatActivity {
         forgotPasswordText = findViewById(R.id.textView3);
 
         loginButton.setOnClickListener(v -> attemptLogin());
-        
-        createAccountButton.setOnClickListener(v -> {
-            RegisterDialogFragment registerSheet = new RegisterDialogFragment();
-            registerSheet.show(getSupportFragmentManager(), "RegisterBottomSheet");
-        });
-
+        createAccountButton.setOnClickListener(v -> new RegisterDialogFragment().show(getSupportFragmentManager(), "RegisterDialog"));
         forgotPasswordText.setOnClickListener(v -> showForgotPasswordDialog());
     }
 
     private void checkAndRequestPermissions() {
         List<String> permissionsNeeded = new ArrayList<>();
-        
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             permissionsNeeded.add(Manifest.permission.CAMERA);
         }
-        
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 permissionsNeeded.add(Manifest.permission.POST_NOTIFICATIONS);
             }
         }
-
         if (!permissionsNeeded.isEmpty()) {
             requestPermissionsLauncher.launch(permissionsNeeded.toArray(new String[0]));
         }
     }
 
     private void showForgotPasswordDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.forgot_password_dialog, null);
-        builder.setView(dialogView);
-
-        AlertDialog dialog = builder.create();
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_forgot_password, null);
+        AlertDialog dialog = new AlertDialog.Builder(this).setView(dialogView).create();
         dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
 
         EditText etEmail = dialogView.findViewById(R.id.etForgotEmail);
-        Button btnReset = dialogView.findViewById(R.id.btnResetPassword);
+        Button btnSend = dialogView.findViewById(R.id.btnSendCode);
+        ProgressBar progressBar = dialogView.findViewById(R.id.progressBar);
 
-        btnReset.setOnClickListener(v -> {
+        btnSend.setOnClickListener(v -> {
             String email = etEmail.getText().toString().trim();
-            if (email.isEmpty()) {
-                etEmail.setError("Email is required");
+            if (email.isEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                etEmail.setError("Please enter a valid email");
                 return;
             }
-            sendResetLink(email, dialog);
+            requestResetLink(email, dialog, btnSend, progressBar);
         });
-
         dialog.show();
     }
 
-    private void sendResetLink(String email, AlertDialog dialog) {
-        String url = ApiConfig.BASE_URL + "forgot_password.php";
+    private void requestResetLink(String email, AlertDialog dialog, Button btnSend, ProgressBar progressBar) {
+        btnSend.setEnabled(false);
+        progressBar.setVisibility(View.VISIBLE);
 
+        String url = ApiConfig.BASE_URL + "forgot_password.php";
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
-                    try {
-                        JSONObject json = new JSONObject(response);
-                        Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show();
-                        if (json.getBoolean("success")) {
-                            dialog.dismiss();
+                    runOnUiThread(() -> {
+                        btnSend.setEnabled(true);
+                        progressBar.setVisibility(View.GONE);
+                        try {
+                            JSONObject json = new JSONObject(response);
+                            if (json.getBoolean("success")) {
+                                dialog.dismiss();
+                                String resetLink = json.getString("reset_link");
+                                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(resetLink));
+                                startActivity(browserIntent);
+                                Toast.makeText(this, "Opening browser to reset password...", Toast.LENGTH_LONG).show();
+                            } else {
+                                Toast.makeText(this, json.getString("message"), Toast.LENGTH_LONG).show();
+                            }
+                        } catch (Exception e) {
+                            Log.e(TAG, "JSON Parsing Error: " + e.getMessage() + " | Server Response: " + response);
+                            Toast.makeText(this, "An error occurred. Check logs for details.", Toast.LENGTH_LONG).show();
                         }
-                    } catch (Exception e) {
-                        Toast.makeText(this, "Reset link sent to " + email, Toast.LENGTH_LONG).show();
-                        dialog.dismiss();
-                    }
+                    });
                 },
                 error -> {
-                    Toast.makeText(this, "Reset link sent to " + email, Toast.LENGTH_LONG).show();
-                    dialog.dismiss();
+                    runOnUiThread(() -> {
+                        btnSend.setEnabled(true);
+                        progressBar.setVisibility(View.GONE);
+                        Log.e(TAG, "Volley Timeout Error: " + error.toString());
+                        Toast.makeText(this, "Server timed out or is unavailable.", Toast.LENGTH_SHORT).show();
+                    });
                 }
         ) {
             @Override
@@ -141,6 +150,7 @@ public class MainActivity extends AppCompatActivity {
             }
         };
 
+        request.setRetryPolicy(new DefaultRetryPolicy(20000, 0, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
         Volley.newRequestQueue(this).add(request);
     }
 
@@ -154,25 +164,40 @@ public class MainActivity extends AppCompatActivity {
         }
 
         String url = ApiConfig.BASE_URL + "login.php";
-
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
-                    try {
-                        JSONObject json = new JSONObject(response);
-                        if (json.getBoolean("success")) {
-                            int userId = json.getInt("user_id");
-                            SessionManager.getInstance(this).saveUserId(userId);
-                            Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(this, HomeActivity.class));
-                            finish();
-                        } else {
-                            Toast.makeText(this, json.getString("message"), Toast.LENGTH_SHORT).show();
+                    runOnUiThread(() -> {
+                        try {
+                            JSONObject json = new JSONObject(response);
+                            if (json.getBoolean("success")) {
+                                int userId = json.getInt("user_id");
+                                String name = json.getString("name");
+                                String userEmail = json.getString("email");
+                                
+                                SessionManager.getInstance(this).saveUserId(userId);
+
+                                SharedPreferences.Editor editor = getSharedPreferences("FoodSaverPrefs", MODE_PRIVATE).edit();
+                                editor.putInt("user_id", userId);
+                                editor.putString("name", name);
+                                editor.putString("email", userEmail);
+                                editor.apply();
+
+                                Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show();
+                                startActivity(new Intent(this, HomeActivity.class));
+                                finish();
+                            } else {
+                                Toast.makeText(this, json.getString("message"), Toast.LENGTH_SHORT).show();
+                            }
+                        } catch (Exception e) {
+                            Toast.makeText(this, "Response Error", Toast.LENGTH_SHORT).show();
                         }
-                    } catch (Exception e) {
-                        Toast.makeText(this, "Response Error", Toast.LENGTH_SHORT).show();
-                    }
+                    });
                 },
-                error -> Toast.makeText(this, "Network Error", Toast.LENGTH_SHORT).show()
+                error -> {
+                    runOnUiThread(() -> {
+                        Toast.makeText(this, "Network Error", Toast.LENGTH_SHORT).show();
+                    });
+                }
         ) {
             @Override
             protected Map<String, String> getParams() {
@@ -182,7 +207,6 @@ public class MainActivity extends AppCompatActivity {
                 return params;
             }
         };
-
         Volley.newRequestQueue(this).add(request);
     }
 }

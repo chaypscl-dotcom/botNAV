@@ -49,6 +49,7 @@
         android:layout_marginEnd="24dp"
         android:backgroundTint="#44B14C"
         android:text="Close"
+        android:textColor="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvAboutContent" />
 
