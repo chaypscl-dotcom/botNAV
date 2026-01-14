@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Drawable to use when this item is selected -->
+    <item android:drawable="@drawable/inventory_used" android:state_checked="true" />
+
+    <!-- Default drawable to use when not selected -->
+    <item android:drawable="@drawable/invent_notuse" android:state_checked="false" />
+
+</selector>
