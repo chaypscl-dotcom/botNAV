@@ -104,9 +104,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:background="@android:color/transparent"
+                app:labelVisibilityMode="labeled"
                 app:itemActiveIndicatorStyle="@null"
                 app:itemIconTint="@color/bottom_nav_item_color"
                 app:itemTextColor="@color/bottom_nav_item_color"
+                app:itemRippleColor="@android:color/transparent"
                 app:menu="@menu/menu" />
 
         </com.google.android.material.bottomappbar.BottomAppBar>
@@ -116,6 +118,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_add"
+            android:contentDescription="Add Item"
             app:backgroundTint="#81CA86"
             app:layout_anchor="@id/bottom_app_bar"
             app:layout_anchorGravity="center"

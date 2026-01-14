@@ -53,6 +53,7 @@
             android:scaleType="centerCrop"
             android:src="@drawable/user"
             android:padding="16dp"
+            android:contentDescription="Profile Picture"
             app:tint="#44B14C" />
     </com.google.android.material.card.MaterialCardView>
 
@@ -143,6 +144,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@drawable/user"
+                            android:contentDescription="Edit Profile"
                             app:tint="#44B14C" />
 
                         <TextView
@@ -159,6 +161,7 @@
                             android:layout_height="16dp"
                             android:alpha="0.3"
                             android:src="@android:drawable/ic_media_next"
+                            android:contentDescription="Go"
                             app:tint="#000000" />
 
                     </LinearLayout>
@@ -184,6 +187,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@drawable/key"
+                            android:contentDescription="Change Password"
                             app:tint="#44B14C" />
 
                         <TextView
@@ -200,6 +204,7 @@
                             android:layout_height="16dp"
                             android:alpha="0.3"
                             android:src="@android:drawable/ic_media_next"
+                            android:contentDescription="Go"
                             app:tint="#000000" />
 
                     </LinearLayout>
@@ -252,6 +257,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@drawable/about"
+                            android:contentDescription="About Us"
                             app:tint="#44B14C" />
 
                         <TextView
@@ -268,6 +274,7 @@
                             android:layout_height="16dp"
                             android:alpha="0.3"
                             android:src="@android:drawable/ic_media_next"
+                            android:contentDescription="Go"
                             app:tint="#000000" />
 
                     </LinearLayout>
@@ -293,6 +300,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@drawable/edit"
+                            android:contentDescription="Logout"
                             app:tint="#E53935" />
 
                         <TextView
@@ -339,9 +347,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
                 android:background="@android:color/transparent"
+                app:labelVisibilityMode="labeled"
                 app:itemActiveIndicatorStyle="@null"
                 app:itemIconTint="@color/bottom_nav_item_color"
                 app:itemTextColor="@color/bottom_nav_item_color"
+                app:itemRippleColor="@android:color/transparent"
                 app:menu="@menu/menu" />
 
         </com.google.android.material.bottomappbar.BottomAppBar>
@@ -351,6 +361,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_add"
+            android:contentDescription="Add Item"
             app:backgroundTint="#81CA86"
             app:layout_anchor="@id/bottom_app_bar"
             app:layout_anchorGravity="center"

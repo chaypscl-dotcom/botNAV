@@ -26,6 +26,7 @@
         android:layout_height="86dp"
         android:layout_marginStart="26dp"
         android:layout_marginTop="34dp"
+        android:contentDescription="App Logo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/add_a_heading__15__removebg_preview"/>
@@ -262,9 +263,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"
+                app:labelVisibilityMode="labeled"
                 app:itemActiveIndicatorStyle="@null"
                 app:itemIconTint="@color/bottom_nav_item_color"
                 app:itemTextColor="@color/bottom_nav_item_color"
+                app:itemRippleColor="@android:color/transparent"
                 app:menu="@menu/menu"/>
         </com.google.android.material.bottomappbar.BottomAppBar>
 
@@ -272,6 +275,7 @@
             android:id="@+id/fab_add"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:contentDescription="Add Item"
             android:src="@drawable/ic_add"
             app:backgroundTint="#81CA86"
             app:layout_anchor="@id/bottom_app_bar"
