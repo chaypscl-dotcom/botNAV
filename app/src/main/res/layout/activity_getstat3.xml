@@ -64,7 +64,7 @@
         android:layout_width="302dp"
         android:layout_height="74dp"
         android:layout_marginBottom="128dp"
-        android:backgroundTint="#44B14C"
+        android:backgroundTint="#9CAB84"
         android:text="Next"
         android:textSize="23sp"
         android:textStyle="bold"

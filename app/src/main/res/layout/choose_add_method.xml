@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:text="Add New Item"
-        android:textColor="#44B14C"
+        android:textColor="#9CAB84"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -71,7 +71,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:src="@android:drawable/ic_menu_camera"
-                app:tint="#44B14C" />
+                app:tint="#9CAB84" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -114,7 +114,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:src="@android:drawable/ic_menu_edit"
-                app:tint="#44B14C" />
+                app:tint="#9CAB84" />
 
             <TextView
                 android:layout_width="wrap_content"

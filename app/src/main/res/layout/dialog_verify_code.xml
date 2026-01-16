@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Verify Your Code"
-        android:textColor="#44B14C"
+        android:textColor="#9CAB84"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -41,7 +41,7 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginTop="24dp"
-        android:backgroundTint="#44B14C"
+        android:backgroundTint="#9CAB84"
         android:text="Verify Code"
         android:textColor="@android:color/white" />
 

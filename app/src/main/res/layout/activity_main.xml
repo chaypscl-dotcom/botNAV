@@ -33,7 +33,8 @@
             android:layout_width="165dp"
             android:layout_height="136dp"
             android:layout_gravity="center"
-            app:srcCompat="@drawable/add_a_heading__19_"
+            app:srcCompat="@drawable/add_a_heading__15__removebg_preview__1_"
+            app:tint="#9CAB84"
             tools:ignore="ContentDescription" />
     </androidx.cardview.widget.CardView>
 
@@ -42,8 +43,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Food Saver"
-        android:textColor="#44B14C"
+        android:text="GoodBy"
+        android:textColor="#9CAB84"
         android:textSize="32sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="@+id/icon_container"
@@ -72,13 +73,13 @@
         app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
         app:boxCornerRadiusTopStart="12dp"
-        app:boxStrokeColor="#44B14C"
+        app:boxStrokeColor="#9CAB84"
         app:hintEnabled="false"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView"
         app:startIconDrawable="@android:drawable/ic_dialog_email"
-        app:startIconTint="#44B14C">
+        app:startIconTint="#9CAB84">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/editTextTextEmailAddress"
@@ -111,15 +112,15 @@
         app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
         app:boxCornerRadiusTopStart="12dp"
-        app:boxStrokeColor="#44B14C"
+        app:boxStrokeColor="#9CAB84"
         app:hintEnabled="false"
         app:layout_constraintEnd_toEndOf="@+id/emailInputLayout"
         app:layout_constraintStart_toStartOf="@+id/emailInputLayout"
         app:layout_constraintTop_toBottomOf="@+id/textView2"
         app:passwordToggleEnabled="true"
-        app:passwordToggleTint="#44B14C"
+        app:passwordToggleTint="#9CAB84"
         app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
-        app:startIconTint="#44B14C">
+        app:startIconTint="#9CAB84">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/editTextTextPassword"
@@ -135,7 +136,7 @@
         android:layout_width="328dp"
         android:layout_height="64dp"
         android:layout_marginTop="24dp"
-        android:backgroundTint="#44B14C"
+        android:backgroundTint="#9CAB84"
         android:text="Log In"
         android:textAllCaps="false"
         android:textColor="@color/white"
@@ -154,7 +155,7 @@
         android:layout_marginTop="8dp"
         android:text="Create Account"
         android:textAllCaps="false"
-        android:textColor="#44B14C"
+        android:textColor="#9CAB84"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="@+id/button"

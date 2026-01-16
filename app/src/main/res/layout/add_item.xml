@@ -38,7 +38,8 @@
                 android:id="@+id/imageView16"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                app:srcCompat="@drawable/add_a_heading__19_" />
+                app:tint="#9CAB84"
+                app:srcCompat="@drawable/add_a_heading__15__removebg_preview" />
 
             <TextView
                 android:id="@+id/textView44"
@@ -46,7 +47,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:text="Add New Item"
-                android:textColor="#44B14C"
+                android:textColor="#9CAB84"
                 android:textSize="20sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -60,7 +61,7 @@
             android:layout_marginTop="16dp"
             app:cardCornerRadius="14dp"
             app:cardElevation="3dp"
-            app:strokeColor="#44B14C"
+            app:strokeColor="#9CAB84"
             app:strokeWidth="1dp"
             app:cardPreventCornerOverlap="false"
             android:clipToOutline="true"
@@ -98,7 +99,7 @@
             app:boxCornerRadiusBottomStart="10dp"
             app:boxCornerRadiusTopEnd="10dp"
             app:boxCornerRadiusTopStart="10dp"
-            app:boxStrokeColor="#44B14C"
+            app:boxStrokeColor="#9CAB84"
             app:hintEnabled="true"
             android:hint="Barcode ID"
             app:layout_constraintEnd_toEndOf="parent"
@@ -137,7 +138,7 @@
             app:boxCornerRadiusBottomStart="10dp"
             app:boxCornerRadiusTopEnd="10dp"
             app:boxCornerRadiusTopStart="10dp"
-            app:boxStrokeColor="#44B14C"
+            app:boxStrokeColor="#9CAB84"
             app:hintEnabled="true"
             android:hint="Item Name"
             app:layout_constraintEnd_toEndOf="parent"
@@ -165,7 +166,7 @@
             app:boxCornerRadiusBottomStart="10dp"
             app:boxCornerRadiusTopEnd="10dp"
             app:boxCornerRadiusTopStart="10dp"
-            app:boxStrokeColor="#44B14C"
+            app:boxStrokeColor="#9CAB84"
             app:hintEnabled="true"
             android:hint="Food Category"
             app:layout_constraintEnd_toEndOf="parent"
@@ -193,12 +194,12 @@
             app:boxCornerRadiusBottomStart="10dp"
             app:boxCornerRadiusTopEnd="10dp"
             app:boxCornerRadiusTopStart="10dp"
-            app:boxStrokeColor="#44B14C"
+            app:boxStrokeColor="#9CAB84"
             app:hintEnabled="true"
             android:hint="Expiry Date"
             app:endIconMode="custom"
             app:endIconDrawable="@android:drawable/ic_menu_my_calendar"
-            app:endIconTint="#44B14C"
+            app:endIconTint="#9CAB84"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tilFoodType">
@@ -249,8 +250,8 @@
                 android:layout_marginStart="12dp"
                 android:text="Upload Photo"
                 android:textSize="12sp"
-                android:textColor="#44B14C"
-                app:strokeColor="#44B14C"
+                android:textColor="#9CAB84"
+                app:strokeColor="#9CAB84"
                 app:cornerRadius="8dp" />
         </LinearLayout>
 
@@ -282,7 +283,7 @@
                 android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1.5"
-                android:backgroundTint="#44B14C"
+                android:backgroundTint="#9CAB84"
                 android:text="Add Item"
                 android:textColor="@color/white"
                 android:textStyle="bold"

@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Scan Barcode"
-            android:textColor="#44B14C"
+            android:textColor="#9CAB84"
             android:textSize="20sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
@@ -105,7 +105,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#44B14C"
+            android:backgroundTint="#9CAB84"
             android:text="Upload Image"
             android:textColor="#FFFFFF"
             app:layout_constraintTop_toBottomOf="@id/ivPreview" />
@@ -132,7 +132,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:backgroundTint="#44B14C"
+                android:backgroundTint="#9CAB84"
                 android:text="Add Item"
                 android:textColor="#FFFFFF" />
         </LinearLayout>

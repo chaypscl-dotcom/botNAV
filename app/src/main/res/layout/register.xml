@@ -22,7 +22,8 @@
             android:layout_width="80dp"
             android:layout_height="70dp"
             android:layout_gravity="center"
-            app:srcCompat="@mipmap/greenlogo" />
+            app:tint="#9CAB84"
+            app:srcCompat="@drawable/add_a_heading__15__removebg_preview" />
 
         <TextView
             android:id="@+id/textView28"
@@ -31,7 +32,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="8dp"
             android:text="Create Account"
-            android:textColor="#44B14C"
+            android:textColor="#9CAB84"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -53,7 +54,7 @@
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#44B14C"
+            app:boxStrokeColor="#9CAB84"
             app:boxStrokeWidth="1dp"
             app:boxStrokeWidthFocused="2dp"
             app:hintEnabled="false">
@@ -85,7 +86,7 @@
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#44B14C"
+            app:boxStrokeColor="#9CAB84"
             app:boxStrokeWidth="1dp"
             app:boxStrokeWidthFocused="2dp"
             app:hintEnabled="false">
@@ -117,11 +118,12 @@
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#44B14C"
+            app:boxStrokeColor="#9CAB84"
             app:boxStrokeWidth="1dp"
             app:boxStrokeWidthFocused="2dp"
             app:hintEnabled="false"
-            app:passwordToggleEnabled="true">
+            app:passwordToggleEnabled="true"
+            app:passwordToggleTint="#9CAB84">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/password"
@@ -150,11 +152,12 @@
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#44B14C"
+            app:boxStrokeColor="#9CAB84"
             app:boxStrokeWidth="1dp"
             app:boxStrokeWidthFocused="2dp"
             app:hintEnabled="false"
-            app:passwordToggleEnabled="true">
+            app:passwordToggleEnabled="true"
+            app:passwordToggleTint="#9CAB84">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/confirm_password"
@@ -185,16 +188,14 @@
                 android:id="@+id/create_account"
                 android:layout_width="0dp"
                 android:layout_height="50dp"
-                android:layout_weight="1.5"
                 android:layout_marginStart="8dp"
-                android:backgroundTint="#44B14C"
+                android:layout_weight="1.5"
+                android:backgroundTint="#9CAB84"
                 android:text="Register"
                 android:textAllCaps="false"
-                android:textStyle="bold"
                 android:textColor="@android:color/white"
-                app:cornerRadius="12dp"
-                app:strokeColor="#388E3C"
-                app:strokeWidth="1dp" />
+                android:textStyle="bold"
+                app:cornerRadius="12dp" />
         </LinearLayout>
 
     </LinearLayout>

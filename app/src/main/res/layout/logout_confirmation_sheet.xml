@@ -52,7 +52,7 @@
             android:layout_height="55dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:backgroundTint="#44B14C"
+            android:backgroundTint="#C5D89D"
             android:text="Logout"
             android:textColor="@android:color/white"
             app:cornerRadius="12dp" />

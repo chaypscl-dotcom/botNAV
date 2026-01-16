@@ -54,7 +54,7 @@
             android:src="@drawable/user"
             android:padding="16dp"
             android:contentDescription="Profile Picture"
-            app:tint="#44B14C" />
+            app:tint="#89986D" />
     </com.google.android.material.card.MaterialCardView>
 
     <TextView
@@ -105,7 +105,7 @@
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/bricolage_grotesque"
                 android:text="Account"
-                android:textColor="#44B14C"
+                android:textColor="#89986D"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
@@ -145,7 +145,7 @@
                             android:layout_height="20dp"
                             android:src="@drawable/user"
                             android:contentDescription="Edit Profile"
-                            app:tint="#44B14C" />
+                            app:tint="#9CAB84" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -188,7 +188,7 @@
                             android:layout_height="20dp"
                             android:src="@drawable/key"
                             android:contentDescription="Change Password"
-                            app:tint="#44B14C" />
+                            app:tint="#9CAB84" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -218,7 +218,7 @@
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/bricolage_grotesque"
                 android:text="Settings"
-                android:textColor="#44B14C"
+                android:textColor="#89986D"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="@+id/textView16"
@@ -258,7 +258,7 @@
                             android:layout_height="20dp"
                             android:src="@drawable/about"
                             android:contentDescription="About Us"
-                            app:tint="#44B14C" />
+                            app:tint="#9CAB84" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -334,9 +334,9 @@
             android:id="@+id/bottom_app_bar"
             style="@style/BottomAppBar.Rounded"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="60dp"
             android:layout_gravity="bottom"
-            android:backgroundTint="#4CAF50"
+            android:backgroundTint="#9CAB84"
             app:fabCradleMargin="8dp"
             app:fabCradleRoundedCornerRadius="16dp"
             app:fabCradleVerticalOffset="8dp">
@@ -344,7 +344,7 @@
             <com.google.android.material.bottomnavigation.BottomNavigationView
                 android:id="@+id/bottom_navigation"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="60dp"
                 android:layout_marginEnd="16dp"
                 android:background="@android:color/transparent"
                 app:labelVisibilityMode="labeled"
@@ -352,6 +352,8 @@
                 app:itemIconTint="@color/bottom_nav_item_color"
                 app:itemTextColor="@color/bottom_nav_item_color"
                 app:itemRippleColor="@android:color/transparent"
+                app:itemPaddingTop="4dp"
+                app:itemPaddingBottom="4dp"
                 app:menu="@menu/menu" />
 
         </com.google.android.material.bottomappbar.BottomAppBar>
@@ -362,7 +364,7 @@
             android:layout_height="wrap_content"
             android:src="@drawable/ic_add"
             android:contentDescription="Add Item"
-            app:backgroundTint="#81CA86"
+            app:backgroundTint="#9CAB84"
             app:layout_anchor="@id/bottom_app_bar"
             app:layout_anchorGravity="center"
             app:tint="@android:color/white" />

@@ -27,7 +27,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/user"
-        app:tint="#44B14C" />
+        app:tint="#9CAB84" />
 
     <TextView
         android:id="@+id/tvTitle"
@@ -35,7 +35,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:text="Edit Profile"
-        android:textColor="#44B14C"
+        android:textColor="#9CAB84"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@+id/ivHeader"
@@ -145,7 +145,7 @@
             android:layout_height="55dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1.5"
-            android:backgroundTint="#44B14C"
+            android:backgroundTint="#9CAB84"
             android:text="Save Changes"
             android:textColor="@color/white"
             android:textAllCaps="false"
