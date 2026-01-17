@@ -324,6 +324,7 @@
         android:id="@+id/coordinatorLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
         android:clipChildren="false"
         android:clipToPadding="false"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -334,7 +335,7 @@
             android:id="@+id/bottom_app_bar"
             style="@style/BottomAppBar.Rounded"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="80dp"
             android:layout_gravity="bottom"
             android:backgroundTint="#9CAB84"
             app:fabCradleMargin="8dp"
@@ -344,7 +345,7 @@
             <com.google.android.material.bottomnavigation.BottomNavigationView
                 android:id="@+id/bottom_navigation"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="80dp"
                 android:layout_marginEnd="16dp"
                 android:background="@android:color/transparent"
                 app:labelVisibilityMode="labeled"
@@ -352,8 +353,8 @@
                 app:itemIconTint="@color/bottom_nav_item_color"
                 app:itemTextColor="@color/bottom_nav_item_color"
                 app:itemRippleColor="@android:color/transparent"
-                app:itemPaddingTop="4dp"
-                app:itemPaddingBottom="4dp"
+                app:itemPaddingTop="8dp"
+                app:itemPaddingBottom="8dp"
                 app:menu="@menu/menu" />
 
         </com.google.android.material.bottomappbar.BottomAppBar>
